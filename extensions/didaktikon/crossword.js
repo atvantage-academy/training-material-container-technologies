@@ -27,7 +27,8 @@
    Lesereihenfolge, wie in jedem gedruckten Rätsel. Das Verfahren stammt aus den
    Vorlagen in k8s-materials und cloud-native-entwicklung/docs.
 
-   DER FORTSCHRITT BLEIBT IM BROWSER (localStorage, #394), nicht in der Adresse.
+   DER FORTSCHRITT BLEIBT IM BROWSER (#394), nicht in der Adresse – über `skr.storage` des
+   Skriptoriums, unter dem Bereich der Unterlage (siehe Zustand).
    ============================================================================= */
 (function () {
   "use strict";
@@ -36,7 +37,13 @@
      Sprache der Seite, mit Zahlen in ihrem Zahlformat; ein Theme darf sie ändern. Die
      Anmeldung bringt nur den Kontext, Teile meldet dieses Skript nicht an. */
   var ctx = null;
-  window.skr.ext.register("didaktikon", function (c) { ctx = c; return {}; });
+  /* AM NAMENSRAUM: `skr.ext.didaktikon.crossword.render(wurzel, daten, optionen)` baut ein Rätsel
+     in ein Element – dieselbe Logik für den Baustein und das Layout `crossword-puzzle`
+     (crossword-puzzle.js). `optionen.key` ist der Schlüssel des Fortschritts in `skr.storage`,
+     `optionen.plain` liest die Hinweise als Text statt als HTML – für Hinweise, die jemand im
+     Browser eingegeben oder aus einer Datei geladen hat. Ergebnis: `{ words, solution }` – die
+     Zahl der Wörter im Gitter und ob das Lösungswort Platz fand (ohne Lösungswort `true`). */
+  window.skr.ext.register("didaktikon", function (c) { ctx = c; return { crossword: Object.freeze({ render: aufbauen }) }; });
   function T(schluessel, werte) { return ctx.text(schluessel, werte); }
 
   /* Ein Begriff im Gitter: Großbuchstaben, ohne Leer- und Satzzeichen. `ß` wird zu `SS`. */
@@ -58,10 +65,12 @@
   }
 
   /* --- Die Daten lesen: Begriff (`term`), Hinweis (`clue`, Inline-HTML) -------- */
-  function lesen(begriffe) {
+  function lesen(begriffe, klartext) {
     return (Array.isArray(begriffe) ? begriffe : []).map(function (b) {
+      var text = typeof b.clue === "string" ? b.clue : "";
+      if (klartext) { return { wort: begriff(b.term || ""), hinweis: [document.createTextNode(text)] }; }
       var t = document.createElement("template");
-      t.innerHTML = typeof b.clue === "string" ? b.clue : "";
+      t.innerHTML = text;
       return { wort: begriff(b.term || ""), hinweis: Array.prototype.slice.call(t.content.childNodes) };
     }).filter(function (e) { return e.wort.length >= 2; });
   }
@@ -216,20 +225,13 @@
     return best ? best.felder : [];
   }
 
-  var zaehler = 0;
-
-  document.querySelectorAll(".skr-didaktikon-crossword").forEach(function (wurzel, index) {
-    var ext = window.skr && window.skr.ext && window.skr.ext.didaktikon;
-    /* Nach dem Bau die Nutzlast, in der Vorschau die Daten am Element (`skr.componentData`). */
-    var nutzlast = ext && ext.payload ? ext.payload(wurzel) : null;
-    var daten = nutzlast && Array.isArray(nutzlast.terms) ? nutzlast
-      : (window.skr && window.skr.componentData ? window.skr.componentData(wurzel) : null);
-    if (!daten) { return; }
-    var loesungRoh = daten.solution || "";
-    var eintraege = lesen(daten.terms);
-    if (!eintraege.length) { return; }
+  /* --- Ein Rätsel aufbauen: Gitter, Hinweise, Lösungswort, Bedienung, Zustand ----- */
+  function aufbauen(wurzel, daten, optionen) {
+    optionen = optionen || {};
+    var loesungRoh = (daten && daten.solution) || "";
+    var eintraege = lesen(daten && daten.terms, optionen.plain === true);
+    if (!eintraege.length) { return { words: 0, solution: !loesungRoh }; }
     var lage = legen(eintraege);
-    zaehler++;
 
     /* --- Felder in Lesereihenfolge, je mit ihren Wörtern -------------------- */
     var felder = [], feldAn = {};
@@ -373,20 +375,16 @@
 
     /* --- Zustand -------------------------------------------------------------- */
     var aktuell = felder[0], richtung = "H", aufgeloest = false;
-    var SCHLUESSEL = "skr-didaktikon:crossword:" + location.pathname + ":" + (wurzel.id || index);
+    var SCHLUESSEL = optionen.key;
     var PRUEFSUMME = pruefsumme(eintraege.map(function (e) { return e.wort; }).join(",") + "|" + loesung);
 
+    var speicher = window.skr.storage;
     function sichern() {
-      try {
-        localStorage.setItem(SCHLUESSEL, JSON.stringify({
-          h: PRUEFSUMME, a: aufgeloest, e: felder.map(function (f) { return f.eingabe.value; })
-        }));
-      } catch (e) { /* ohne Speicher eben ohne Gedächtnis */ }
+      speicher.set(SCHLUESSEL, { h: PRUEFSUMME, a: aufgeloest, e: felder.map(function (f) { return f.eingabe.value; }) });
     }
-    function vergessen() { try { localStorage.removeItem(SCHLUESSEL); } catch (e) { /* dito */ } }
+    function vergessen() { speicher.remove(SCHLUESSEL); }
     function laden() {
-      var s;
-      try { s = JSON.parse(localStorage.getItem(SCHLUESSEL)); } catch (e) { return null; }
+      var s = speicher.get(SCHLUESSEL);
       return (s && s.h === PRUEFSUMME && Array.isArray(s.e) && s.e.length === felder.length) ? s : null;
     }
 
@@ -534,5 +532,17 @@
     markieren();
     pruefen();
     wurzel.classList.add("skr-didaktikon-crossword--ready");
+    return { words: lage.woerter.length, solution: !loesung || loesungsFelder.length > 0 };
+  }
+
+  /* --- Der Baustein: jedes Element mit dem Merkmal in der Seite ------------------- */
+  document.querySelectorAll(".skr-didaktikon-crossword").forEach(function (wurzel, index) {
+    var ext = window.skr && window.skr.ext && window.skr.ext.didaktikon;
+    /* Nach dem Bau die Nutzlast, in der Vorschau die Daten am Element (`skr.componentData`). */
+    var nutzlast = ext && ext.payload ? ext.payload(wurzel) : null;
+    var daten = nutzlast && Array.isArray(nutzlast.terms) ? nutzlast
+      : (window.skr && window.skr.componentData ? window.skr.componentData(wurzel) : null);
+    if (!daten) { return; }
+    aufbauen(wurzel, daten, { key: "skr-didaktikon:crossword:" + location.pathname + ":" + (wurzel.id || index) });
   });
 })();

@@ -1,0 +1,84 @@
+/* Skriptorium: in der Schicht skr.extensions – extensions/didaktikon/fill-table.css. */
+@layer skr.tokens, skr.base, skr.components, skr.theme, skr.extensions;
+@layer skr.extensions {
+.skr-didaktikon-fill-table {
+  margin-block: var(--skr-space-4);
+  overflow-x: auto;
+}
+
+.skr-didaktikon-fill-table__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.skr-didaktikon-fill-table__table caption {
+  text-align: start;
+  font-weight: var(--skr-fw-bold);
+  padding-block-end: var(--skr-space-2);
+}
+
+.skr-didaktikon-fill-table__table th,
+.skr-didaktikon-fill-table__table td {
+  border: 1px solid var(--skr-color-border);
+  padding: var(--skr-space-1) var(--skr-space-2);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.skr-didaktikon-fill-table__table thead th,
+.skr-didaktikon-fill-table__table th[scope="row"] {
+  background: var(--skr-color-bg-subtle);
+  color: var(--skr-color-ink);
+}
+
+/* Im Rückfall bleibt die Zelle leer – Platz zum Eintragen auf Papier. */
+.skr-didaktikon-fill-table__table td {
+  min-width: 8ch;
+  height: 2.2em;
+}
+
+.skr-didaktikon-fill-table__input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--skr-color-ink);
+  background: var(--skr-color-bg);
+  border: 1px solid transparent;
+  border-radius: var(--skr-radius-sm);
+  padding: var(--skr-space-1);
+}
+
+.skr-didaktikon-fill-table__input:focus-visible {
+  outline: 2px solid var(--skr-color-accent);
+  outline-offset: 1px;
+}
+
+.skr-didaktikon-fill-table__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--skr-space-3);
+  margin-block-start: var(--skr-space-2);
+  font-size: var(--skr-fs-sm);
+}
+
+.skr-didaktikon-fill-table__clear {
+  font: inherit;
+  color: var(--skr-color-ink);
+  background: var(--skr-color-bg-subtle);
+  border: 1px solid var(--skr-color-border);
+  border-radius: var(--skr-radius-sm);
+  padding: var(--skr-space-1) var(--skr-space-3);
+  cursor: pointer;
+}
+
+.skr-didaktikon-fill-table__note {
+  margin: 0;
+  color: var(--skr-color-ink-muted);
+}
+
+@media print {
+  .skr-didaktikon-fill-table__foot { display: none; }
+  .skr-didaktikon-fill-table__input { border: 0; padding: 0; }
+}
+}

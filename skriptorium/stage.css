@@ -21,6 +21,16 @@
   width: 100%;
   box-sizing: border-box;
 }
+/* ÜBERSCHRIFTEN IM INHALT DER BÜHNE HABEN DEN RHYTHMUS EINER SEITE (guide.css): Die Grundstile
+   geben Überschriften oben keinen Abstand – ohne diese Regeln klebte eine Markdown-Überschrift
+   am Block darüber, und der Abstand hinge allein von dessen unterem Rand ab. Nur Überschriften,
+   die direkt im Inhalt stehen: Folien, Bausteine und eigene Flächen eines Erben gliedern sich
+   selbst. Die erste Überschrift beginnt den Inhalt ohne Abstand; was auf eine Überschrift folgt,
+   bindet mit dem knappen Abstand an sie. */
+.skr-stage__main > h2:not(:first-child) { margin-top: var(--skr-rhythm-section); }
+.skr-stage__main > :is(h3, h4, h5, h6):not(:first-child) { margin-top: var(--skr-rhythm-subsection); }
+.skr-stage__main > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: var(--skr-rhythm-heading); }
+
 /* VERWEISE IM FLIESSTEXT DER BÜHNE SIND UNTERSTRICHEN – aus demselben Grund wie im
    Fließtext einer Seite (guide.css, WCAG 1.4.1): Die Farbe allein unterscheidet sie nicht
    genug vom umgebenden Text. Knöpfe sind keine Verweise im Text. */
