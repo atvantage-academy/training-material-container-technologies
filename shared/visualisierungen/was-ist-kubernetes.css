@@ -1,0 +1,237 @@
+/* =========================================================================
+   WAS IST KUBERNETES? – der Cluster im Überblick
+   Nur Anordnung und Zustand. Alle Farben aus den Tokens des Skriptoriums
+   (`--skr-*`) – sonst kippt das dunkle Schema.
+   ========================================================================= */
+
+/* --- Die Bühne: Cluster mit Control Plane und zwei Worker Nodes, darunter
+   der Eingang von außen. Die Linien zeichnet das Skript in `.kc__lines`. --- */
+.kc {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  grid-template-areas: "side cluster" ". outside";
+  column-gap: var(--skr-space-6);
+  margin: var(--skr-space-6) 0;
+}
+.kc__side { grid-area: side; align-self: start; }
+.kc__cluster { grid-area: cluster; }
+.kc__outside { grid-area: outside; }
+@media (max-width: 48rem) {
+  .kc { grid-template-columns: 1fr; grid-template-areas: "side" "cluster" "outside"; }
+  .kc__side { margin-bottom: var(--skr-space-4); }
+  /* Ohne Linien braucht die CLI keinen Abstand, der sie auf den API Server ausrichtet. */
+  .kc__side .kc__tile { margin-top: 0 !important; }
+}
+
+.kc__cluster {
+  border: 2px dashed var(--skr-color-border);
+  border-radius: var(--skr-radius-lg);
+  padding: var(--skr-space-4);
+}
+.kc__cluster-label {
+  margin: 0 0 var(--skr-space-2);
+  font-size: var(--skr-fs-sm);
+  color: var(--skr-color-ink-muted);
+}
+
+.kc__plane,
+.kc__node {
+  border: 2px solid var(--skr-color-border);
+  border-radius: var(--skr-radius-lg);
+  padding: var(--skr-space-4);
+  background: var(--skr-color-bg-subtle);
+}
+.kc__title { margin: 0 0 var(--skr-space-3); font-size: var(--skr-fs-md); }
+/* Im Worker Node steht der kubelet rechts neben der Überschrift: So läuft die
+   Linie vom API Server nicht durch den Namen des Knotens. */
+.kc__node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--skr-space-3);
+}
+.kc__node-head .kc__title { margin: 0; white-space: nowrap; }
+.kc__node-head .kc__tile--kubelet { width: auto; min-width: 8rem; }
+
+.kc__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--skr-space-2);
+}
+.kc__row--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Ein einzelner Baustein steht mittig – darauf laufen die Linien zu. */
+.kc__row--center { grid-template-columns: minmax(7rem, 14rem); justify-content: center; }
+/* Platz zwischen den Zeilen, damit die Linien sichtbar bleiben. */
+.kc__plane .kc__row + .kc__row { margin-top: var(--skr-space-6); }
+.kc__node > .kc__row--center:last-child { margin-top: 2.5rem; }
+
+.kc__workers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--skr-space-4);
+  margin-top: var(--skr-space-8, 3rem);
+}
+@media (max-width: 48rem) {
+  .kc__workers { grid-template-columns: 1fr; }
+}
+
+/* Die Container-Runtime trägt die Pods – gestrichelt wie ein Rahmen, kein Ort. */
+.kc__runtime {
+  margin-top: 2.5rem;
+  border: 2px dashed var(--skr-color-accent);
+  border-radius: var(--skr-radius);
+  padding: var(--skr-space-3);
+  background: var(--skr-color-bg);
+}
+.kc__runtime .kc__row { margin-top: var(--skr-space-2); }
+
+/* --- Außerhalb des Clusters: Load Balancer und Anfragen ----------------- */
+.kc__outside {
+  display: grid;
+  grid-template-columns: minmax(7rem, 14rem);
+  justify-content: center;
+  gap: var(--skr-space-6);
+  margin-top: var(--skr-space-8, 3rem);
+}
+
+/* --- Die Linien ----------------------------------------------------------
+   Über der Bühne, aber durchlässig für Klicks. Auf schmalen Bildschirmen
+   stehen die Knoten untereinander – dann kreuzten sich die Linien; dort
+   tragen allein die nummerierten Sätze darunter die Verbindungen. */
+.kc__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+/* Schwarz wie der Text – im dunklen Schema entsprechend hell. */
+.kc__line { fill: none; stroke: var(--skr-color-ink); stroke-width: 2; }
+.kc__line-head { fill: var(--skr-color-ink); }
+@media (max-width: 48rem) {
+  .kc__lines { display: none; }
+}
+
+.kc__legend { font-size: var(--skr-fs-sm); }
+.kc__legend li + li { margin-top: var(--skr-space-1); }
+
+/* --- Anklickbares --------------------------------------------------------
+   Jeder Baustein IST ein Knopf. Das „i“ ist nur Schmuck (`aria-hidden`). */
+.kc__button,
+.kc__tile {
+  display: flex;
+  align-items: center;
+  gap: var(--skr-space-2);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.kc__button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: var(--skr-fw-bold);
+}
+.kc__button--small { font-size: var(--skr-fs-sm); }
+.kc__button:hover { color: var(--skr-color-accent-ink); }
+.kc__button:hover .kc__badge { border-color: var(--skr-color-accent); }
+.kc__tile {
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  background: var(--skr-color-bg);
+  border: 2px solid var(--skr-color-border);
+  border-radius: var(--skr-radius);
+  padding: var(--skr-space-2) var(--skr-space-3);
+}
+.kc__tile--pod { border-color: var(--skr-color-accent); }
+.kc__tile--hub { font-weight: var(--skr-fw-bold); }
+.kc__tile--outside { border-style: dashed; }
+.kc__tile--icon { flex-direction: column; gap: var(--skr-space-1); line-height: 1.3; }
+.kc__icon { fill: none; stroke: var(--skr-color-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Der Kasten selbst ist Hotspot; zeigt der Zeiger auf einen Baustein darin,
+   tritt der Kasten zurück – sonst leuchten zwei Dinge. */
+[data-kc-area] { cursor: pointer; }
+[data-kc-area],
+.kc__tile { transition: box-shadow 0.15s ease, border-color 0.15s ease; }
+[data-kc-area]:hover:not(:has(.kc__tile:hover, [data-kc-area]:hover)),
+.kc__tile:hover,
+.kc__tile:focus-visible {
+  border-color: var(--skr-color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--skr-color-accent) 32%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-kc-area],
+  .kc__tile { transition: none; }
+}
+.kc__button:focus-visible,
+.kc__tile:focus-visible {
+  outline: 3px solid var(--skr-color-accent);
+  outline-offset: 2px;
+}
+.kc__badge {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 2px solid var(--skr-color-accent);
+  border-radius: 50%;
+  color: var(--skr-color-accent-ink);
+  font-size: 0.8rem;
+  font-weight: var(--skr-fw-bold);
+  line-height: 1;
+}
+
+/* --- Die Erläuterungen ---------------------------------------------------
+   Sie stehen IM Dokument (Druck!) und werden am Bildschirm nur geöffnet. */
+.kc__detail {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+  width: min(42rem, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: var(--skr-space-6);
+  background: var(--skr-color-bg);
+  border: 2px solid var(--skr-color-accent);
+  border-radius: var(--skr-radius-lg);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.25);
+}
+.kc__detail:focus-visible { outline: 3px solid var(--skr-color-accent); outline-offset: 3px; }
+.kc__detail > :first-child { margin-top: 0; }
+.kc__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(0 0 0 / 0.5);
+}
+
+/* Nur für den Druck – am Bildschirm wäre es eine leere Überschrift. */
+.kc__print-only { display: none; }
+
+/* --- Drucklayout: ALLES ist drin ---------------------------------------- */
+@media print {
+  .kc__detail[hidden] { display: block; }
+  .kc__detail {
+    position: static;
+    transform: none;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+    border-color: var(--skr-color-border);
+    margin-top: var(--skr-space-4);
+    break-inside: avoid;
+  }
+  .kc__print-only { display: block; }
+  .kc__backdrop,
+  .kc__lines,
+  .kc__badge { display: none !important; }
+  .kc { break-inside: avoid; }
+}

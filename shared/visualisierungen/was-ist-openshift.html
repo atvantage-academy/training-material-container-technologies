@@ -41,7 +41,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=fb78decc" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=2cdbbfc9" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -62,7 +62,7 @@
   <div class="skr-stage__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=fb78decc"
+     data-index="../../skriptorium/search/de.json?v=2cdbbfc9"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -207,10 +207,10 @@ weiter. Diese Seite zeigt, <strong>was dazukommt</strong>.</p>
 <p>OpenShift bringt das Kommandozeilenwerkzeug <strong>oc</strong> mit. Es ist <strong>vollständig kompatibel</strong>
 mit <code>kubectl</code> – jeder <code>kubectl</code>-Befehl funktioniert auch mit <code>oc</code>. Dazu kommen
 OpenShift-eigene Befehle wie <code>oc login</code>, <code>oc new-project</code> oder <code>oc expose</code>.</p>
-<p>Beide Werkzeuge nebeneinander: <a class="skr-doclink skr-doclink--visualization" href="../../shared/visualisierungen/cli-spickzettel.html">Spickzettel: kubectl und oc</a>.</p>
+<p>Die Befehle beider Werkzeuge: <a class="skr-doclink skr-doclink--visualization" href="../../shared/visualisierungen/cli-spickzettel.html">CLI Cheatsheet</a>.</p>
 </details>
 <details class="skr-tabs__panel" name="unterschiede">
-<summary>Projects und Namespaces</summary>
+<summary>Projekte und Namensräume</summary>
 <p>In Kubernetes heißt die logische Trennung <strong>Namespace</strong>, in OpenShift <strong>Project</strong>. Ein
 Project ist technisch ein Kubernetes-Namespace mit Zusätzen:</p>
 <ul>
@@ -316,8 +316,6 @@ Cloud-Anbieter gemeinsam betreiben:</p>
 <li>für <strong>Lernen und Entwicklung</strong>, nicht für die Produktion</li>
 <li>kostenlos über das <a href="https://developers.redhat.com/">Red Hat Developer-Programm</a></li>
 </ul>
-</div>
-</div>
 <details class="skr-reveal">
 <summary>OpenShift Local starten – die Befehle</summary>
 <pre><code class="language-bash"># Einmalig einrichten
@@ -333,6 +331,8 @@ eval $(crc oc-env)
 oc login -u developer https://api.crc.testing:6443
 </code></pre>
 </details>
+</div>
+</div>
 <h2 id="weiterlesen">Weiterlesen</h2>
 <ul>
 <li><a href="https://docs.redhat.com/en/documentation/openshift_container_platform/">Red Hat OpenShift – Dokumentation</a></li>

@@ -6,12 +6,12 @@
 <meta name="skr-root" content="../../">
 <meta name="skr-scope" content="training-concept-container-technologies">
 <script src="../../skriptorium/skr.js?v=597e5686"></script>
-<title>Spickzettel: kubectl und oc · Containertechnologien (Academy)</title>
-<meta name="description" content="Die wichtigsten Befehle für Kubernetes und OpenShift nebeneinander – Anmelden, Namespaces, Ressourcen anzeigen, anlegen, debuggen, skalieren, konfigurieren und von außen erreichbar machen.">
+<title>CLI Cheatsheet · Containertechnologien (Academy)</title>
+<meta name="description" content="Die wichtigsten Befehle für Kubernetes und OpenShift – mit Schalter zwischen kubectl und oc: kubeconfig, Anmelden, Namensräume, Ressourcen anzeigen, anlegen, debuggen, skalieren, konfigurieren und von außen erreichbar machen.">
 
 <meta property="og:site_name" content="Containertechnologien (Academy)">
-<meta property="og:title" content="Spickzettel: kubectl und oc">
-<meta property="og:description" content="Die wichtigsten Befehle für Kubernetes und OpenShift nebeneinander – Anmelden, Namespaces, Ressourcen anzeigen, anlegen, debuggen, skalieren, konfigurieren und von außen erreichbar machen.">
+<meta property="og:title" content="CLI Cheatsheet">
+<meta property="og:description" content="Die wichtigsten Befehle für Kubernetes und OpenShift – mit Schalter zwischen kubectl und oc: kubeconfig, Anmelden, Namensräume, Ressourcen anzeigen, anlegen, debuggen, skalieren, konfigurieren und von außen erreichbar machen.">
 <meta property="og:type" content="website">
 <link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
@@ -34,14 +34,14 @@
 <link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=f344e618">
 <meta name="generator" content="Skriptorium 2.0.0-rc.25">
 <script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.25","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.25"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Die wichtigsten Befehle für Kubernetes und OpenShift nebeneinander – Anmelden, Namespaces, Ressourcen anzeigen, anlegen, debuggen, skalieren, konfigurieren und von außen erreichbar machen.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageId":"k8s-cli-spickzettel","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Spickzettel: kubectl und oc","topics":null,"untranslated":null,"url":"/shared/visualisierungen/cli-spickzettel.html"}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Die wichtigsten Befehle für Kubernetes und OpenShift – mit Schalter zwischen kubectl und oc: kubeconfig, Anmelden, Namensräume, Ressourcen anzeigen, anlegen, debuggen, skalieren, konfigurieren und von außen erreichbar machen.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageAssets":[{"path":"shared/visualisierungen/cli-spickzettel.css","src":"cli-spickzettel.css","type":"style"},{"path":"shared/visualisierungen/cli-spickzettel.js","src":"cli-spickzettel.js","type":"script"}],"pageId":"k8s-cli-spickzettel","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"CLI Cheatsheet","topics":null,"untranslated":null,"url":"/shared/visualisierungen/cli-spickzettel.html"}</script>
 <script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke"}</script>
 
 <script src="../../skriptorium/client.js?v=e9b75088" defer></script>
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=fb78decc" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=2cdbbfc9" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -51,6 +51,8 @@
 <link rel="stylesheet" href="../../skriptorium/stage.css?v=d27e4af2">
 <script src="../../skriptorium/stage.js?v=18edfff2" defer></script>
 
+<link rel="stylesheet" href="../../shared/visualisierungen/cli-spickzettel.css?v=4de47c6a">
+<script src="../../shared/visualisierungen/cli-spickzettel.js?v=6cb9f6d1" defer></script>
 
 </head>
 <body class="skr-stage" data-skr-layout="didaktikon.visualization" data-skr-layouts="didaktikon.visualization skriptorium.stage" data-skr-lang="de" data-skr-stage-home="../../" data-skr-audience="learner">
@@ -58,11 +60,11 @@
   
 <header class="skr-stage__bar">
   <div class="skr-reading-progress" aria-hidden="true"></div>
-  <img class="skr-stage__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-stage__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span><span class="skr-stage__title">Spickzettel: kubectl und oc</span>
+  <img class="skr-stage__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-stage__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span><span class="skr-stage__title">CLI Cheatsheet</span>
   <div class="skr-stage__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=fb78decc"
+     data-index="../../skriptorium/search/de.json?v=2cdbbfc9"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -127,415 +129,427 @@
 </header>
   
   <main class="skr-stage__main" id="skr-stage-main">
-    <h1 id="spickzettel-kubectl-und-oc">Spickzettel: kubectl und oc</h1>
-<p><strong>kubectl</strong> ist das offizielle Kommandozeilenwerkzeug für Kubernetes. <strong>oc</strong> ist das
-Werkzeug für OpenShift und <strong>vollständig kompatibel</strong> mit kubectl: Jeder
-<code>kubectl</code>-Befehl funktioniert auch mit <code>oc</code>. Dazu kommen OpenShift-eigene Befehle wie
-<code>oc login</code>, <code>oc new-project</code> und <code>oc expose service</code>.</p>
-<div class="skr-callout skr-callout--info">
-<p><strong>So liest Du die Tabellen:</strong> links <code>kubectl</code>, rechts <code>oc</code>. Wo beide gleich lauten,
-steht der Befehl trotzdem zweimal da – Du sollst nicht umdenken müssen. Wo es kein
-Gegenstück gibt, steht ein „–“. Platzhalter stehen in spitzen Klammern: <code>&lt;pod-name&gt;</code>.</p>
+    <h1 id="cli-cheatsheet">CLI Cheatsheet</h1>
+<h2 id="befehle">Befehle</h2>
+<p>kubectl ist das offizielle Kommandozeilenwerkzeug für Kubernetes. oc ist das Werkzeug für
+OpenShift und vollständig kompatibel mit kubectl.</p>
+<div class="cs-befehle">
+<div class="cs-schalter" role="group" aria-label="Befehle anzeigen für" hidden>
+<button type="button" class="skr-btn skr-btn--primary" data-cs-plattform="kubernetes" aria-pressed="true">Kubernetes</button>
+<button type="button" class="skr-btn skr-btn--ghost" data-cs-plattform="openshift" aria-pressed="false">OpenShift</button>
 </div>
-<div class="skr-grid skr-grid--tiles">
-<div class="skr-card">
-<h4 id="verbindung"><a href="#verbindung">Verbindung</a></h4>
-<p>Anmelden, Kontext, Benutzer</p>
+<div class="skr-accordion">
+<h3 id="kubeconfig">Die kubeconfig</h3>
+<p>Wohin ein Befehl geht und als wer Du ihn ausführst, steht in der <strong>kubeconfig</strong> – einer
+YAML-Datei, standardmäßig <code>~/.kube/config</code>. <strong>Alle Werkzeuge lesen dieselbe Datei:</strong>
+<code>kubectl</code>, <code>oc</code> und <code>helm</code>. <code>oc login</code> schreibt Deine Zugangsdaten hinein; danach
+funktionieren alle drei.</p>
+<p>Die Datei hat drei Bereiche – Cluster, Benutzer und die Kontexte, die beides verbinden:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Config
+current-context: schulung                # aktiver Kontext
+
+clusters:                                # wohin: Adresse und Zertifikat des API-Servers
+  - name: schulungscluster
+    cluster:
+      server: https://api.cluster.example.com:6443
+      certificate-authority-data: LS0t...  # CA-Zertifikat (Base64)
+
+users:                                   # als wer: die Zugangsdaten
+  - name: developer
+    user:
+      token: sha256~abc123...            # Bearer Token (etwa von oc login)
+
+contexts:                                # Cluster + Benutzer + Standard-Namensraum
+  - name: schulung
+    context:
+      cluster: schulungscluster
+      user: developer
+      namespace: mein-projekt
+</code></pre>
+<ul>
+<li><strong>clusters</strong> – Adresse und CA-Zertifikat je Cluster</li>
+<li><strong>users</strong> – Anmeldung: Token, Client-Zertifikat oder ein Anmeldeverfahren wie OIDC</li>
+<li><strong>contexts</strong> – verbinden einen Cluster mit einem Benutzer und optional einem
+Standard-Namensraum; <code>current-context</code> wählt einen davon aus</li>
+</ul>
+<div class="skr-callout skr-callout--warning">
+<p><strong>Die kubeconfig ist ein Schlüssel.</strong> Wer die Datei hat, hat Deine Rechte im Cluster.
+Nicht einchecken, nicht verschicken.</p>
 </div>
-<div class="skr-card">
-<h4 id="namespaces"><a href="#namespaces">Namespaces</a></h4>
-<p>Projects und Namespaces</p>
-</div>
-<div class="skr-card">
-<h4 id="anzeigen"><a href="#anzeigen">Anzeigen</a></h4>
-<p><code>get</code>, <code>-o yaml</code>, <code>-A</code></p>
-</div>
-<div class="skr-card">
-<h4 id="anlegen-und-ndern"><a href="#anlegen">Anlegen und ändern</a></h4>
-<p><code>apply</code>, <code>create</code>, <code>edit</code>, <code>delete</code></p>
-</div>
-<div class="skr-card">
-<h4 id="debugging"><a href="#debugging">Debugging</a></h4>
-<p><code>describe</code>, <code>logs</code>, <code>exec</code></p>
-</div>
-<div class="skr-card">
-<h4 id="deployments"><a href="#deployments">Deployments</a></h4>
-<p><code>scale</code>, <code>rollout</code></p>
-</div>
-<div class="skr-card">
-<h4 id="konfiguration"><a href="#konfiguration">Konfiguration</a></h4>
-<p>ConfigMaps und Secrets</p>
-</div>
-<div class="skr-card">
-<h4 id="netzwerk"><a href="#netzwerk">Netzwerk</a></h4>
-<p>Service, Ingress, Route</p>
-</div>
-</div>
-<h2 id="verbindung">Verbindung und Kontext</h2>
+<p>Liegt die kubeconfig woanders, zeigt die Umgebungsvariable <code>KUBECONFIG</code> auf sie – für
+alle Befehle der laufenden Shell. Mehrere Dateien, mit Doppelpunkt getrennt, werden
+zusammengeführt. Wechseln zwischen den Kontexten: <a href="#verbindung">Verbindung und Kontext</a>.</p>
 <table>
 	<thead>
 			<tr>
 					<th>Was</th>
-					<th>kubectl</th>
-					<th>oc</th>
+					<th>Befehl</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>Am Cluster anmelden</td>
-					<td>– (die Zugangsdaten stehen in der kubeconfig, <code>~/.kube/config</code>)</td>
+					<td>Wirksame kubeconfig anzeigen (Geheimnisse gekürzt)</td>
+					<td><code>kubectl config view</code></td>
+			</tr>
+			<tr>
+					<td>… nur den aktiven Kontext</td>
+					<td><code>kubectl config view --minify</code></td>
+			</tr>
+			<tr>
+					<td>Eine andere Datei für die ganze Shell verwenden</td>
+					<td><code>export KUBECONFIG=/pfad/zu/meiner/kubeconfig.yaml</code></td>
+			</tr>
+			<tr>
+					<td>Mehrere Dateien zusammenführen</td>
+					<td><code>export KUBECONFIG=~/.kube/config:/pfad/zu/schulung.yaml</code></td>
+			</tr>
+			<tr>
+					<td>Eine andere Datei für einen einzelnen Befehl</td>
+					<td><code>kubectl get pods --kubeconfig=&lt;datei&gt;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="verbindung">Verbindung und Kontext</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Was</th>
+					<th>Befehl</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Am Cluster anmelden <span class="skr-badge" data-plattform="kubernetes">Kubernetes</span></td>
+					<td>Kein eigener Befehl – die Zugangsdaten stehen in der <a href="#kubeconfig">kubeconfig</a></td>
+			</tr>
+			<tr>
+					<td>Am Cluster anmelden <span class="skr-badge" data-plattform="openshift">OpenShift</span></td>
 					<td><code>oc login https://api.&lt;cluster&gt;:6443</code></td>
 			</tr>
 			<tr>
 					<td>Aktuellen Kontext anzeigen</td>
 					<td><code>kubectl config current-context</code></td>
-					<td><code>oc config current-context</code></td>
 			</tr>
 			<tr>
 					<td>Verfügbare Kontexte anzeigen</td>
 					<td><code>kubectl config get-contexts</code></td>
-					<td><code>oc config get-contexts</code></td>
 			</tr>
 			<tr>
 					<td>Kontext wechseln</td>
 					<td><code>kubectl config use-context &lt;context-name&gt;</code></td>
-					<td><code>oc config use-context &lt;context-name&gt;</code></td>
 			</tr>
 			<tr>
-					<td>Aktuellen Benutzer anzeigen</td>
+					<td>Aktuellen Benutzer anzeigen <span class="skr-badge" data-plattform="kubernetes">Kubernetes</span></td>
 					<td><code>kubectl auth whoami</code></td>
+			</tr>
+			<tr>
+					<td>Aktuellen Benutzer anzeigen <span class="skr-badge" data-plattform="openshift">OpenShift</span></td>
 					<td><code>oc whoami</code></td>
 			</tr>
 	</tbody>
 </table>
-<blockquote>
-<p><strong>Hinweis:</strong> <code>oc login</code> schreibt die Zugangsdaten in dieselbe kubeconfig, die
-<code>kubectl</code> und <code>helm</code> lesen. Nach dem Login funktionieren alle drei Werkzeuge.</p>
-</blockquote>
-<h2 id="namespaces">Projects und Namespaces</h2>
+<h3 id="namespaces">Namensräume</h3>
 <table>
 	<thead>
 			<tr>
 					<th>Was</th>
-					<th>kubectl</th>
-					<th>oc</th>
+					<th>Befehl</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>Anlegen</td>
+					<td>Anlegen <span data-plattform="kubernetes" hidden></span></td>
 					<td><code>kubectl create namespace mein-projekt</code></td>
+			</tr>
+			<tr>
+					<td>Anlegen <span data-plattform="openshift" hidden></span></td>
 					<td><code>oc new-project mein-projekt --display-name=&quot;Mein Projekt&quot;</code></td>
 			</tr>
 			<tr>
-					<td>Als Standard setzen</td>
+					<td>Als Standard setzen <span data-plattform="kubernetes" hidden></span></td>
 					<td><code>kubectl config set-context --current --namespace=mein-projekt</code></td>
+			</tr>
+			<tr>
+					<td>Als Standard setzen <span data-plattform="openshift" hidden></span></td>
 					<td><code>oc project mein-projekt</code></td>
 			</tr>
 			<tr>
-					<td>Aktuellen anzeigen</td>
+					<td>Aktuellen anzeigen <span data-plattform="kubernetes" hidden></span></td>
 					<td><code>kubectl config view --minify -o jsonpath='{..namespace}'</code></td>
+			</tr>
+			<tr>
+					<td>Aktuellen anzeigen <span data-plattform="openshift" hidden></span></td>
 					<td><code>oc project</code></td>
 			</tr>
 			<tr>
-					<td>Alle anzeigen</td>
+					<td>Alle anzeigen <span data-plattform="kubernetes" hidden></span></td>
 					<td><code>kubectl get namespaces</code></td>
+			</tr>
+			<tr>
+					<td>Alle anzeigen <span data-plattform="openshift" hidden></span></td>
 					<td><code>oc get projects</code></td>
 			</tr>
 			<tr>
 					<td>Einen Befehl in einem anderen ausführen</td>
 					<td><code>kubectl get pods -n &lt;namespace&gt;</code></td>
-					<td><code>oc get pods -n &lt;namespace&gt;</code></td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="anzeigen">Ressourcen anzeigen</h2>
+<div class="skr-callout skr-callout--info" data-plattform="openshift">
+<p><strong>OpenShift:</strong> Ein Projekt ist ein Namensraum mit Zugriffsrechten für Dich. Ohne
+Cluster-Rechte schlägt <code>oc create namespace</code> fehl – nimm <code>oc new-project</code>.</p>
+</div>
+<h3 id="anzeigen">Ressourcen anzeigen</h3>
 <table>
 	<thead>
 			<tr>
 					<th>Was</th>
-					<th>kubectl</th>
-					<th>oc</th>
+					<th>Befehl</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td>Pods anzeigen</td>
 					<td><code>kubectl get pods</code></td>
-					<td><code>oc get pods</code></td>
 			</tr>
 			<tr>
 					<td>… mit Knoten und IP</td>
 					<td><code>kubectl get pods -o wide</code></td>
-					<td><code>oc get pods -o wide</code></td>
 			</tr>
 			<tr>
 					<td>… live verfolgen</td>
 					<td><code>kubectl get pods -w</code></td>
-					<td><code>oc get pods -w</code></td>
 			</tr>
 			<tr>
 					<td>Die gängigen Ressourcen auf einmal</td>
 					<td><code>kubectl get all</code></td>
-					<td><code>oc get all</code></td>
 			</tr>
 			<tr>
 					<td>Deployments, Services, ConfigMaps, Secrets</td>
 					<td><code>kubectl get deployments,services,configmaps,secrets</code></td>
-					<td><code>oc get deployments,services,configmaps,secrets</code></td>
 			</tr>
 			<tr>
-					<td>Zugang von außen</td>
+					<td>Zugang von außen <span class="skr-badge" data-plattform="kubernetes">Kubernetes</span></td>
 					<td><code>kubectl get ingress</code></td>
+			</tr>
+			<tr>
+					<td>Zugang von außen <span class="skr-badge" data-plattform="openshift">OpenShift</span></td>
 					<td><code>oc get routes</code></td>
 			</tr>
 			<tr>
-					<td>Pods in allen Namespaces</td>
+					<td>Pods in allen Namensräumen</td>
 					<td><code>kubectl get pods -A</code></td>
-					<td><code>oc get pods -A</code></td>
 			</tr>
 			<tr>
 					<td>Eine Ressource als YAML</td>
 					<td><code>kubectl get deployment &lt;name&gt; -o yaml</code></td>
-					<td><code>oc get deployment &lt;name&gt; -o yaml</code></td>
 			</tr>
 			<tr>
 					<td>Alle Ressourcentypen des Clusters</td>
 					<td><code>kubectl api-resources</code></td>
-					<td><code>oc api-resources</code></td>
 			</tr>
 			<tr>
 					<td>Felder einer Ressource erklären</td>
 					<td><code>kubectl explain deployment.spec</code></td>
-					<td><code>oc explain deployment.spec</code></td>
 			</tr>
 	</tbody>
 </table>
 <blockquote>
 <p><strong>Hinweis:</strong> <code>-A</code> ist die Kurzform von <code>--all-namespaces</code>. In einem Schulungscluster
-darfst Du womöglich nicht in alle Namespaces schauen – dann meldet der Befehl
+darfst Du womöglich nicht in alle Namensräume schauen – dann meldet der Befehl
 <code>Forbidden</code>. Das ist eine Frage der Rechte, kein Fehler im Befehl.</p>
 </blockquote>
-<h2 id="anlegen">Ressourcen anlegen, ändern und löschen</h2>
+<h3 id="anlegen">Ressourcen anlegen, ändern und löschen</h3>
 <table>
 	<thead>
 			<tr>
 					<th>Was</th>
-					<th>kubectl</th>
-					<th>oc</th>
+					<th>Befehl</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td>Aus einer YAML-Datei anlegen oder aktualisieren</td>
 					<td><code>kubectl apply -f deployment.yaml</code></td>
-					<td><code>oc apply -f deployment.yaml</code></td>
 			</tr>
 			<tr>
 					<td>Alle YAML-Dateien eines Ordners anwenden</td>
 					<td><code>kubectl apply -f ./manifeste/</code></td>
-					<td><code>oc apply -f ./manifeste/</code></td>
 			</tr>
 			<tr>
 					<td>Ein Deployment direkt anlegen</td>
 					<td><code>kubectl create deployment mein-app --image=&lt;image&gt;:&lt;tag&gt;</code></td>
-					<td><code>oc create deployment mein-app --image=&lt;image&gt;:&lt;tag&gt;</code></td>
 			</tr>
 			<tr>
 					<td>Im Editor bearbeiten</td>
 					<td><code>kubectl edit deployment &lt;name&gt;</code></td>
-					<td><code>oc edit deployment &lt;name&gt;</code></td>
 			</tr>
 			<tr>
 					<td>Einen Pod löschen</td>
 					<td><code>kubectl delete pod &lt;pod-name&gt;</code></td>
-					<td><code>oc delete pod &lt;pod-name&gt;</code></td>
 			</tr>
 			<tr>
 					<td>Alles aus einer Datei löschen</td>
 					<td><code>kubectl delete -f deployment.yaml</code></td>
-					<td><code>oc delete -f deployment.yaml</code></td>
 			</tr>
 			<tr>
-					<td>Alle Pods im Namespace löschen</td>
+					<td>Alle Pods im Namensraum löschen</td>
 					<td><code>kubectl delete pods --all</code></td>
-					<td><code>oc delete pods --all</code></td>
 			</tr>
 	</tbody>
 </table>
-<h3 id="yaml-erzeugen">YAML erzeugen lassen statt von Hand schreiben</h3>
-<p><code>--dry-run=client -o yaml</code> legt nichts an, sondern gibt das YAML aus, das angelegt
-würde. Mit <code>&gt;</code> landet es in einer Datei, die Du anpassen und dann mit <code>apply</code> anwenden
-kannst.</p>
+<p><strong>YAML erzeugen lassen statt von Hand schreiben:</strong> <code>--dry-run=client -o yaml</code> legt
+nichts an, sondern gibt das YAML aus, das angelegt würde. Mit <code>&gt;</code> landet es in einer
+Datei, die Du anpassen und dann mit <code>apply</code> anwenden kannst.</p>
 <table>
 	<thead>
 			<tr>
 					<th>Was</th>
-					<th>kubectl</th>
-					<th>oc</th>
+					<th>Befehl</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td>Deployment-YAML erzeugen</td>
 					<td><code>kubectl create deployment mein-app --image=&lt;image&gt;:&lt;tag&gt; --dry-run=client -o yaml &gt; deployment.yaml</code></td>
-					<td><code>oc create deployment mein-app --image=&lt;image&gt;:&lt;tag&gt; --dry-run=client -o yaml &gt; deployment.yaml</code></td>
 			</tr>
 			<tr>
 					<td>Service-YAML erzeugen</td>
 					<td><code>kubectl expose deployment mein-app --port=8080 --dry-run=client -o yaml &gt; service.yaml</code></td>
-					<td><code>oc expose deployment mein-app --port=8080 --dry-run=client -o yaml &gt; service.yaml</code></td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="debugging">Details und Debugging</h2>
+<h3 id="debugging">Details und Debugging</h3>
 <table>
 	<thead>
 			<tr>
 					<th>Was</th>
-					<th>kubectl</th>
-					<th>oc</th>
+					<th>Befehl</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td>Details mit Events und Conditions</td>
 					<td><code>kubectl describe pod &lt;pod-name&gt;</code></td>
-					<td><code>oc describe pod &lt;pod-name&gt;</code></td>
 			</tr>
 			<tr>
 					<td>… eines Deployments</td>
 					<td><code>kubectl describe deployment &lt;name&gt;</code></td>
-					<td><code>oc describe deployment &lt;name&gt;</code></td>
 			</tr>
 			<tr>
-					<td>Ereignisse im Namespace, zeitlich sortiert</td>
+					<td>Ereignisse im Namensraum, zeitlich sortiert</td>
 					<td><code>kubectl get events --sort-by=.lastTimestamp</code></td>
-					<td><code>oc get events --sort-by=.lastTimestamp</code></td>
 			</tr>
 			<tr>
 					<td>Logs eines Pods</td>
 					<td><code>kubectl logs &lt;pod-name&gt;</code></td>
-					<td><code>oc logs &lt;pod-name&gt;</code></td>
 			</tr>
 			<tr>
 					<td>… live verfolgen</td>
 					<td><code>kubectl logs &lt;pod-name&gt; -f</code></td>
-					<td><code>oc logs &lt;pod-name&gt; -f</code></td>
 			</tr>
 			<tr>
 					<td>… eines bestimmten Containers im Pod</td>
 					<td><code>kubectl logs &lt;pod-name&gt; -c &lt;container&gt;</code></td>
-					<td><code>oc logs &lt;pod-name&gt; -c &lt;container&gt;</code></td>
 			</tr>
 			<tr>
 					<td>… des vorigen Containers (nach einem Neustart)</td>
 					<td><code>kubectl logs &lt;pod-name&gt; --previous</code></td>
-					<td><code>oc logs &lt;pod-name&gt; --previous</code></td>
 			</tr>
 			<tr>
 					<td>Shell in einem laufenden Pod öffnen</td>
 					<td><code>kubectl exec -it &lt;pod-name&gt; -- /bin/sh</code></td>
-					<td><code>oc exec -it &lt;pod-name&gt; -- /bin/sh</code></td>
 			</tr>
 			<tr>
 					<td>Einen Befehl im Pod ausführen (etwa die Umgebungsvariablen)</td>
 					<td><code>kubectl exec &lt;pod-name&gt; -- env</code></td>
-					<td><code>oc exec &lt;pod-name&gt; -- env</code></td>
 			</tr>
 			<tr>
 					<td>Port-Weiterleitung auf den eigenen Rechner</td>
 					<td><code>kubectl port-forward &lt;pod-name&gt; 8080:8080</code></td>
-					<td><code>oc port-forward &lt;pod-name&gt; 8080:8080</code></td>
 			</tr>
 			<tr>
-					<td>Debug-Shell in einem Pod, der nicht startet</td>
-					<td>–</td>
+					<td>Debug-Kopie eines Pods, der nicht startet <span class="skr-badge" data-plattform="kubernetes">Kubernetes</span></td>
+					<td><code>kubectl debug &lt;pod-name&gt; -it --copy-to=&lt;pod-name&gt;-debug --image=busybox</code></td>
+			</tr>
+			<tr>
+					<td>Debug-Kopie eines Pods, der nicht startet <span class="skr-badge" data-plattform="openshift">OpenShift</span></td>
 					<td><code>oc debug &lt;pod-name&gt;</code></td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="deployments">Deployments verwalten</h2>
+<h3 id="deployments">Deployments verwalten</h3>
 <table>
 	<thead>
 			<tr>
 					<th>Was</th>
-					<th>kubectl</th>
-					<th>oc</th>
+					<th>Befehl</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td>Skalieren</td>
 					<td><code>kubectl scale deployment &lt;name&gt; --replicas=3</code></td>
-					<td><code>oc scale deployment &lt;name&gt; --replicas=3</code></td>
 			</tr>
 			<tr>
 					<td>Alle Pods neu starten (Rolling Restart)</td>
 					<td><code>kubectl rollout restart deployment &lt;name&gt;</code></td>
-					<td><code>oc rollout restart deployment &lt;name&gt;</code></td>
 			</tr>
 			<tr>
 					<td>Rollout verfolgen</td>
 					<td><code>kubectl rollout status deployment &lt;name&gt;</code></td>
-					<td><code>oc rollout status deployment &lt;name&gt;</code></td>
 			</tr>
 			<tr>
 					<td>Rollout-Historie anzeigen</td>
 					<td><code>kubectl rollout history deployment &lt;name&gt;</code></td>
-					<td><code>oc rollout history deployment &lt;name&gt;</code></td>
 			</tr>
 			<tr>
 					<td>Zur vorigen Version zurück</td>
 					<td><code>kubectl rollout undo deployment &lt;name&gt;</code></td>
-					<td><code>oc rollout undo deployment &lt;name&gt;</code></td>
 			</tr>
 			<tr>
 					<td>Image eines Containers tauschen</td>
 					<td><code>kubectl set image deployment/&lt;name&gt; &lt;container&gt;=&lt;image&gt;:&lt;tag&gt;</code></td>
-					<td><code>oc set image deployment/&lt;name&gt; &lt;container&gt;=&lt;image&gt;:&lt;tag&gt;</code></td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="konfiguration">ConfigMaps und Secrets</h2>
+<h3 id="konfiguration">ConfigMaps und Secrets</h3>
 <table>
 	<thead>
 			<tr>
 					<th>Was</th>
-					<th>kubectl</th>
-					<th>oc</th>
+					<th>Befehl</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td>ConfigMap aus Werten</td>
 					<td><code>kubectl create configmap meine-config --from-literal=KEY=value</code></td>
-					<td><code>oc create configmap meine-config --from-literal=KEY=value</code></td>
 			</tr>
 			<tr>
 					<td>ConfigMap aus einer Datei</td>
 					<td><code>kubectl create configmap meine-config --from-file=config.properties</code></td>
-					<td><code>oc create configmap meine-config --from-file=config.properties</code></td>
 			</tr>
 			<tr>
 					<td>Secret aus Werten</td>
 					<td><code>kubectl create secret generic mein-secret --from-literal=PASSWORD=geheim</code></td>
-					<td><code>oc create secret generic mein-secret --from-literal=PASSWORD=geheim</code></td>
 			</tr>
 			<tr>
 					<td>Pull Secret für eine Registry</td>
 					<td><code>kubectl create secret docker-registry mein-pull-secret --docker-server=docker.io --docker-username=&lt;user&gt; --docker-password=&lt;token&gt;</code></td>
-					<td><code>oc create secret docker-registry mein-pull-secret --docker-server=docker.io --docker-username=&lt;user&gt; --docker-password=&lt;token&gt;</code></td>
 			</tr>
 			<tr>
 					<td>Einen Wert eines Secrets lesen</td>
 					<td><code>kubectl get secret mein-secret -o jsonpath='{.data.PASSWORD}' | base64 -d</code></td>
+			</tr>
+			<tr>
+					<td>… kürzer <span class="skr-badge" data-plattform="openshift">OpenShift</span></td>
 					<td><code>oc extract secret/mein-secret --keys=PASSWORD --to=-</code></td>
 			</tr>
 			<tr>
 					<td>Alle Variablen eines Deployments anzeigen</td>
 					<td><code>kubectl set env deployment/&lt;name&gt; --list</code></td>
-					<td><code>oc set env deployment/&lt;name&gt; --list</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -543,44 +557,50 @@ kannst.</p>
 <p><strong>Hinweis:</strong> Base64 ist keine Verschlüsselung. Wer ein Secret lesen darf, kennt den
 Wert. Warum das so ist und was dagegen hilft: <a class="skr-doclink skr-doclink--visualization" href="../../shared/visualisierungen/secrets-sicherheit.html">Sind Secrets sicher?</a></p>
 </blockquote>
-<h2 id="netzwerk">Netzwerk: Service, Ingress, Route</h2>
+<h3 id="netzwerk">Netzwerk: Service, Ingress, Route</h3>
 <table>
 	<thead>
 			<tr>
 					<th>Was</th>
-					<th>kubectl</th>
-					<th>oc</th>
+					<th>Befehl</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td>Service für ein Deployment anlegen</td>
 					<td><code>kubectl expose deployment &lt;name&gt; --port=8080</code></td>
-					<td><code>oc expose deployment &lt;name&gt; --port=8080</code></td>
 			</tr>
 			<tr>
-					<td>Von außen erreichbar machen</td>
+					<td>Von außen erreichbar machen <span class="skr-badge" data-plattform="kubernetes">Kubernetes</span></td>
 					<td><code>kubectl create ingress &lt;name&gt; --rule=&quot;&lt;host&gt;/*=&lt;service&gt;:8080&quot;</code></td>
+			</tr>
+			<tr>
+					<td>Von außen erreichbar machen <span class="skr-badge" data-plattform="openshift">OpenShift</span></td>
 					<td><code>oc expose service &lt;service&gt;</code></td>
 			</tr>
 			<tr>
-					<td>… mit TLS (HTTPS)</td>
+					<td>… mit TLS (HTTPS) <span class="skr-badge" data-plattform="kubernetes">Kubernetes</span></td>
 					<td>Ingress mit <code>tls</code>-Abschnitt und Zertifikat</td>
+			</tr>
+			<tr>
+					<td>… mit TLS (HTTPS) <span class="skr-badge" data-plattform="openshift">OpenShift</span></td>
 					<td><code>oc create route edge &lt;name&gt; --service=&lt;service&gt;</code></td>
 			</tr>
 			<tr>
-					<td>Adressen anzeigen</td>
+					<td>Adressen anzeigen <span class="skr-badge" data-plattform="kubernetes">Kubernetes</span></td>
 					<td><code>kubectl get ingress</code></td>
+			</tr>
+			<tr>
+					<td>Adressen anzeigen <span class="skr-badge" data-plattform="openshift">OpenShift</span></td>
 					<td><code>oc get routes</code></td>
 			</tr>
 			<tr>
 					<td>Endpunkte eines Services (die Pods dahinter)</td>
 					<td><code>kubectl get endpoints &lt;service&gt;</code></td>
-					<td><code>oc get endpoints &lt;service&gt;</code></td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="optionen">Nützliche Optionen</h2>
+<h3 id="optionen">Nützliche Optionen</h3>
 <table>
 	<thead>
 			<tr>
@@ -591,7 +611,11 @@ Wert. Warum das so ist und was dagegen hilft: <a class="skr-doclink skr-doclink-
 	<tbody>
 			<tr>
 					<td><code>-n &lt;namespace&gt;</code></td>
-					<td>Namespace bzw. Project angeben</td>
+					<td>Namensraum angeben <span data-plattform="kubernetes" hidden></span></td>
+			</tr>
+			<tr>
+					<td><code>-n &lt;project&gt;</code></td>
+					<td>Projekt angeben <span data-plattform="openshift" hidden></span></td>
 			</tr>
 			<tr>
 					<td><code>-o yaml</code> / <code>-o json</code></td>
@@ -617,12 +641,19 @@ Wert. Warum das so ist und was dagegen hilft: <a class="skr-doclink skr-doclink-
 					<td><code>--dry-run=client -o yaml</code></td>
 					<td>YAML erzeugen, ohne es anzuwenden</td>
 			</tr>
+			<tr>
+					<td><code>--kubeconfig=&lt;datei&gt;</code></td>
+					<td>Eine andere <a href="#kubeconfig">kubeconfig</a> verwenden</td>
+			</tr>
 	</tbody>
 </table>
+</div>
+</div>
 <h2 id="weiterlesen">Weiterlesen</h2>
 <ul>
 <li><a href="https://kubernetes.io/docs/reference/kubectl/">kubectl-Referenz</a></li>
 <li><a href="https://kubernetes.io/docs/reference/kubectl/quick-reference/">kubectl Quick Reference (kubernetes.io)</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/">kubeconfig-Dateien (kubernetes.io)</a></li>
 <li><a href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/cli_tools/openshift-cli-oc">oc – OpenShift CLI (Red Hat)</a></li>
 </ul>
 

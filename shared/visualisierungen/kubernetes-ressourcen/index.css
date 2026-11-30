@@ -1,22 +1,228 @@
-/* Die Zeichnung des Pods hat schwarze Linien auf transparentem Grund. Im dunklen
-   Farbschema bekommt sie deshalb einen hellen Grund – sonst wäre sie unsichtbar.
-   Sonst nichts: Layout und Farben der Seite kommen aus dem Theme. */
+/* =========================================================================
+   KUBERNETES-RESSOURCEN – die Skizze des Pods
+   Nur Anordnung und Zustand. Alle Farben aus den Tokens des Skriptoriums
+   (`--skr-*`) – sonst kippt das dunkle Schema.
+   ========================================================================= */
 
-.k8s-res__bild img {
-  display: block;
-  max-width: min(100%, 32rem);
-  margin-inline: auto;
+/* --- Der Pod: ein Rahmen, darin Start (oben), Betrieb (Mitte), Geteiltes (unten) */
+.kp {
+  max-width: 44rem;
+  margin: var(--skr-space-6) auto;
+  border: 2px solid var(--skr-color-ink);
+  border-radius: 2.5rem;
+  padding: var(--skr-space-4) var(--skr-space-6) var(--skr-space-6);
+  background: var(--skr-color-bg-subtle);
+}
+.kp__title { margin: 0 0 var(--skr-space-3); font-size: var(--skr-fs-md); }
+
+/* Init-Container: untereinander, mit Pfeilen – sie laufen nacheinander. */
+.kp__init {
+  display: grid;
+  justify-items: center;
+  gap: var(--skr-space-1);
+  width: min(100%, 16rem);
+  margin: 0 auto;
+}
+.kp__arrow {
+  fill: none;
+  stroke: var(--skr-color-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Die Linie „Initialized“ trennt die Init-Phase vom Betrieb. */
+.kp__initialized {
+  display: flex;
+  align-items: center;
+  gap: var(--skr-space-2);
+  margin: var(--skr-space-2) 0 var(--skr-space-3);
+}
+.kp__initialized-line {
+  flex: 1 1 auto;
+  border-top: 3px dotted var(--skr-color-ink-muted);
+}
+
+/* „Ready“ umfasst ALLE laufenden Container: ein grün gepunkteter Rahmen. */
+.kp__ready {
+  border: 2px dotted var(--skr-color-success);
   border-radius: var(--skr-radius-lg);
+  padding: var(--skr-space-2) var(--skr-space-3) var(--skr-space-3);
+}
+.kp__button.kp__button--ready {
+  margin: 0 0 var(--skr-space-2) auto;
+  color: var(--skr-color-success-ink);
+}
+.kp__ready-note { font-weight: normal; font-size: var(--skr-fs-sm); }
+
+/* Betrieb: Sidecar | Application Container | Sidecar – gleich hoch, damit die
+   Linien nach unten an derselben Stelle beginnen. */
+.kp__run {
+  display: grid;
+  grid-template-columns: minmax(3rem, 4rem) minmax(0, 1fr) minmax(3rem, 4rem);
+  align-items: stretch;
+  gap: var(--skr-space-6);
+}
+.kp__tile--sidecar {
+  writing-mode: vertical-rl;
+  min-height: 9rem;
+}
+.kp__tile.kp__tile--app {
+  font-weight: var(--skr-fw-bold);
+  border-color: var(--skr-color-ink);
+}
+/* Keine Pfeile zwischen den Containern: Jeder hat eine Linie zu „Gemeinsam
+   genutzt“. Ihre Länge = Innenabstand unten im Ready-Rahmen + dessen Rand +
+   Abstand bis zur gestrichelten Linie (`.kp__shared`). */
+.kp__run > .kp__tile { position: relative; }
+.kp__run > .kp__tile::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: calc(var(--skr-space-3) + 4px + var(--skr-space-6));
+  border-left: 2px solid var(--skr-color-ink);
+  pointer-events: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-skr-scheme="light"]) .k8s-res__bild img {
-    background: #fff;
-    padding: var(--skr-space-3);
+/* Gemeinsam genutzt: unter einer gestrichelten Linie. */
+.kp__shared {
+  margin-top: var(--skr-space-6);
+  padding-top: var(--skr-space-3);
+  border-top: 2px dashed var(--skr-color-border);
+}
+.kp__shared-label {
+  margin: 0 0 var(--skr-space-2);
+  text-align: center;
+  font-size: var(--skr-fs-sm);
+  color: var(--skr-color-ink-muted);
+}
+.kp__shared-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--skr-space-3);
+}
+
+@media (max-width: 36rem) {
+  .kp { border-radius: var(--skr-radius-lg); padding-inline: var(--skr-space-3); }
+  .kp__run { grid-template-columns: 1fr; gap: var(--skr-space-2); }
+  .kp__run > .kp__tile::after { display: none; }
+  .kp__tile--sidecar { writing-mode: horizontal-tb; min-height: 0; }
+  .kp__shared-row { grid-template-columns: 1fr; }
+}
+
+/* --- Anklickbares --------------------------------------------------------
+   Jeder Bestandteil IST ein Knopf. Das „i“ ist nur Schmuck (`aria-hidden`). */
+.kp__button,
+.kp__tile {
+  display: flex;
+  align-items: center;
+  gap: var(--skr-space-2);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.kp__button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: var(--skr-fw-bold);
+}
+.kp__button:hover { color: var(--skr-color-accent-ink); }
+.kp__tile {
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  background: var(--skr-color-bg);
+  border: 2px solid var(--skr-color-border);
+  border-radius: var(--skr-radius);
+  padding: var(--skr-space-2) var(--skr-space-3);
+}
+
+/* Der Pod-Rahmen selbst ist Hotspot; zeigt der Zeiger auf einen Bestandteil,
+   tritt der Rahmen zurück – sonst leuchten zwei Dinge. */
+[data-kp-area] { cursor: pointer; }
+[data-kp-area],
+.kp__tile { transition: box-shadow 0.15s ease, border-color 0.15s ease; }
+[data-kp-area]:hover:not(:has(.kp__tile:hover, .kp__button:hover)),
+.kp__tile:hover,
+.kp__tile:focus-visible {
+  border-color: var(--skr-color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--skr-color-accent) 32%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-kp-area],
+  .kp__tile { transition: none; }
+}
+.kp__button:focus-visible,
+.kp__tile:focus-visible {
+  outline: 3px solid var(--skr-color-accent);
+  outline-offset: 2px;
+}
+.kp__badge {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 2px solid var(--skr-color-accent);
+  border-radius: 50%;
+  color: var(--skr-color-accent-ink);
+  font-size: 0.8rem;
+  font-weight: var(--skr-fw-bold);
+  line-height: 1;
+}
+
+/* --- Die Pop-ups ---------------------------------------------------------
+   Sie stehen IM Dokument (Druck!) und werden am Bildschirm nur geöffnet. Die
+   Reiter darin kommen aus dem Theme; sie bekommen nur eine feste Mindesthöhe,
+   damit der Kasten beim Umschalten nicht springt. */
+.kp__detail {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+  /* Breit genug für vier Reiter in einer Zeile. */
+  width: min(64rem, 94vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: var(--skr-space-6);
+  background: var(--skr-color-bg);
+  border: 2px solid var(--skr-color-accent);
+  border-radius: var(--skr-radius-lg);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.25);
+}
+.kp__detail:focus-visible { outline: 3px solid var(--skr-color-accent); outline-offset: 3px; }
+.kp__detail > :first-child { margin-top: 0; }
+.kp__detail .skr-tabs.skr-tabs { margin: var(--skr-space-4) 0 0; }
+.kp__detail .skr-tabs--enhanced > .skr-tabs__panel[open] { min-height: 12rem; }
+.kp__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(0 0 0 / 0.5);
+}
+
+/* Nur für den Druck – am Bildschirm wäre es eine leere Überschrift. */
+.kp__print-only { display: none; }
+
+/* --- Drucklayout: ALLES ist drin ---------------------------------------- */
+@media print {
+  .kp__detail[hidden] { display: block; }
+  .kp__detail {
+    position: static;
+    transform: none;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+    border-color: var(--skr-color-border);
+    margin-top: var(--skr-space-4);
+    break-inside: avoid;
   }
-}
-
-:root[data-skr-scheme="dark"] .k8s-res__bild img {
-  background: #fff;
-  padding: var(--skr-space-3);
+  .kp__print-only { display: block; }
+  .kp__backdrop,
+  .kp__badge { display: none !important; }
+  .kp { break-inside: avoid; }
 }

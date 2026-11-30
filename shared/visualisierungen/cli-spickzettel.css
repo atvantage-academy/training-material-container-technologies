@@ -1,0 +1,21 @@
+/* Schalter „Kubernetes | OpenShift“ des CLI Cheatsheets.
+   Ohne JavaScript bleibt der Schalter verborgen (Attribut `hidden`) und alle
+   Zeilen stehen da; die Plaketten sagen, wofür eine Zeile gilt. */
+
+.cs-schalter:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--skr-space-2, 0.5rem);
+  margin-block-end: var(--skr-space-4, 1rem);
+}
+
+/* Die Zeilen und Hinweise der jeweils anderen Plattform ausblenden – nur am
+   Bildschirm; im Druck steht alles da. */
+@media screen {
+  .cs-befehle[data-cs-aktiv="kubernetes"] tr:has([data-plattform="openshift"]),
+  .cs-befehle[data-cs-aktiv="openshift"] tr:has([data-plattform="kubernetes"]),
+  .cs-befehle[data-cs-aktiv="kubernetes"] div[data-plattform="openshift"],
+  .cs-befehle[data-cs-aktiv="openshift"] div[data-plattform="kubernetes"] {
+    display: none;
+  }
+}

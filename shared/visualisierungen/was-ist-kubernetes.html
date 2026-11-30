@@ -7,11 +7,11 @@
 <meta name="skr-scope" content="training-concept-container-technologies">
 <script src="../../skriptorium/skr.js?v=597e5686"></script>
 <title>Was ist Kubernetes? · Containertechnologien (Academy)</title>
-<meta name="description" content="Kubernetes auf einer Seite: Control Plane und Worker Nodes mit ihren Komponenten zum Aufklappen, die Kommandozeile und der Vergleich mit Docker – wofür was.">
+<meta name="description" content="Kubernetes auf einer Seite: Control Plane und Worker Nodes mit ihren Komponenten zum Anklicken, die Kommandozeile und der Vergleich mit Docker – wofür was.">
 
 <meta property="og:site_name" content="Containertechnologien (Academy)">
 <meta property="og:title" content="Was ist Kubernetes?">
-<meta property="og:description" content="Kubernetes auf einer Seite: Control Plane und Worker Nodes mit ihren Komponenten zum Aufklappen, die Kommandozeile und der Vergleich mit Docker – wofür was.">
+<meta property="og:description" content="Kubernetes auf einer Seite: Control Plane und Worker Nodes mit ihren Komponenten zum Anklicken, die Kommandozeile und der Vergleich mit Docker – wofür was.">
 <meta property="og:type" content="website">
 <link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
@@ -34,14 +34,14 @@
 <link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=f344e618">
 <meta name="generator" content="Skriptorium 2.0.0-rc.25">
 <script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.25","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.25"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Kubernetes auf einer Seite: Control Plane und Worker Nodes mit ihren Komponenten zum Aufklappen, die Kommandozeile und der Vergleich mit Docker – wofür was.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageId":"k8s-was-ist-kubernetes","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Was ist Kubernetes?","topics":null,"untranslated":null,"url":"/shared/visualisierungen/was-ist-kubernetes.html"}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Kubernetes auf einer Seite: Control Plane und Worker Nodes mit ihren Komponenten zum Anklicken, die Kommandozeile und der Vergleich mit Docker – wofür was.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageAssets":[{"path":"shared/visualisierungen/was-ist-kubernetes.css","src":"was-ist-kubernetes.css","type":"style"},{"path":"shared/visualisierungen/was-ist-kubernetes.js","src":"was-ist-kubernetes.js","type":"script"}],"pageId":"k8s-was-ist-kubernetes","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Was ist Kubernetes?","topics":null,"untranslated":null,"url":"/shared/visualisierungen/was-ist-kubernetes.html"}</script>
 <script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke"}</script>
 
 <script src="../../skriptorium/client.js?v=e9b75088" defer></script>
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=fb78decc" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=2cdbbfc9" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -51,6 +51,8 @@
 <link rel="stylesheet" href="../../skriptorium/stage.css?v=d27e4af2">
 <script src="../../skriptorium/stage.js?v=18edfff2" defer></script>
 
+<link rel="stylesheet" href="../../shared/visualisierungen/was-ist-kubernetes.css?v=084091f5">
+<script src="../../shared/visualisierungen/was-ist-kubernetes.js?v=5afb315a" defer></script>
 
 </head>
 <body class="skr-stage" data-skr-layout="didaktikon.visualization" data-skr-layouts="didaktikon.visualization skriptorium.stage" data-skr-lang="de" data-skr-stage-home="../../" data-skr-audience="learner">
@@ -62,7 +64,7 @@
   <div class="skr-stage__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=fb78decc"
+     data-index="../../skriptorium/search/de.json?v=2cdbbfc9"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -135,84 +137,201 @@ Open-Source-Projekt veröffentlicht, wird es heute von der
 <p>Kubernetes <strong>automatisiert die Bereitstellung, Skalierung und Verwaltung</strong> von
 containerisierten Anwendungen über einen Verbund von Maschinen hinweg – den <strong>Cluster</strong>.</p>
 <h2 id="cluster">Der Cluster im Überblick</h2>
-<p>Ein Kubernetes-Cluster besteht aus zwei Arten von Maschinen:</p>
-<div class="skr-grid">
-<div class="skr-card">
-<h4 id="control-plane">Control Plane</h4>
-<p>Verwaltet den Cluster, plant Workloads und überwacht den Zustand. Früher auch
-„Master“ genannt.</p>
+<p>Ein Kubernetes-Cluster besteht aus zwei Arten von Maschinen: der <strong>Control Plane</strong>, die
+den Cluster steuert, und den <strong>Worker Nodes</strong>, auf denen die Anwendungen laufen.
+<strong>Klicke einen Baustein an</strong>, um die Erklärung dazu zu öffnen – <strong>Esc</strong> oder ein Klick
+daneben schließt sie wieder.</p>
+<div class="kc">
+  <div class="kc__side">
+    <button type="button" class="kc__tile kc__tile--outside kc__tile--icon" data-kc-target="kc-cli" data-kc-link="api" data-kc-heads="start" data-kc-align="api">
+      <svg class="kc__icon" viewBox="0 0 48 36" width="48" height="36" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="33" rx="3"/><path d="M9 12l6 5-6 5"/><path d="M19 23h10"/></svg>
+      <span>Deine CLI<br><code>kubectl</code> / <code>oc</code></span>
+    </button>
+  </div>
+  <section class="kc__cluster" aria-label="Kubernetes-Cluster">
+    <p class="kc__cluster-label">Cluster</p>
+  <section class="kc__plane" data-kc-area="kc-control-plane">
+    <h3 class="kc__title">
+      <button type="button" class="kc__button" data-kc-target="kc-control-plane">
+        Control Plane <span class="kc__badge" aria-hidden="true">i</span>
+      </button>
+    </h3>
+    <div class="kc__row kc__row--three">
+      <button type="button" class="kc__tile" data-kc-target="kc-etcd" data-kc-link="api" data-kc-heads="none">etcd</button>
+      <button type="button" class="kc__tile" data-kc-target="kc-scheduler" data-kc-link="api" data-kc-heads="none">Scheduler</button>
+      <button type="button" class="kc__tile" data-kc-target="kc-controller-manager" data-kc-link="api" data-kc-heads="none">Controller Manager</button>
+    </div>
+    <div class="kc__row kc__row--center">
+      <button type="button" class="kc__tile kc__tile--hub" data-kc-target="kc-api-server" data-kc-anchor="api">API Server</button>
+    </div>
+  </section>
+  <div class="kc__workers">
+  <section class="kc__node" data-kc-area="kc-worker-node">
+    <div class="kc__node-head">
+      <h3 class="kc__title">
+        <button type="button" class="kc__button" data-kc-target="kc-worker-node">
+          Worker Node 1 <span class="kc__badge" aria-hidden="true">i</span>
+        </button>
+      </h3>
+      <button type="button" class="kc__tile kc__tile--kubelet" data-kc-target="kc-kubelet" data-kc-link="api" data-kc-heads="both" data-kc-anchor="kubelet">kubelet</button>
+    </div>
+    <div class="kc__runtime" data-kc-area="kc-runtime" data-kc-link="kubelet">
+      <button type="button" class="kc__button kc__button--small" data-kc-target="kc-runtime">
+        Container-Runtime <span class="kc__badge" aria-hidden="true">i</span>
+      </button>
+      <div class="kc__row">
+        <button type="button" class="kc__tile kc__tile--pod" data-kc-target="kc-pod" data-kc-link="proxy">Pod</button>
+        <button type="button" class="kc__tile kc__tile--pod" data-kc-target="kc-pod" data-kc-link="proxy">Pod</button>
+      </div>
+    </div>
+    <div class="kc__row kc__row--center">
+      <button type="button" class="kc__tile" data-kc-target="kc-kube-proxy" data-kc-anchor="proxy" data-kc-link="lb">kube-proxy</button>
+    </div>
+  </section>
+  <section class="kc__node" data-kc-area="kc-worker-node">
+    <div class="kc__node-head">
+      <h3 class="kc__title">
+        <button type="button" class="kc__button" data-kc-target="kc-worker-node">
+          Worker Node 2 <span class="kc__badge" aria-hidden="true">i</span>
+        </button>
+      </h3>
+      <button type="button" class="kc__tile kc__tile--kubelet" data-kc-target="kc-kubelet" data-kc-link="api" data-kc-heads="both" data-kc-anchor="kubelet">kubelet</button>
+    </div>
+    <div class="kc__runtime" data-kc-area="kc-runtime" data-kc-link="kubelet">
+      <button type="button" class="kc__button kc__button--small" data-kc-target="kc-runtime">
+        Container-Runtime <span class="kc__badge" aria-hidden="true">i</span>
+      </button>
+      <div class="kc__row">
+        <button type="button" class="kc__tile kc__tile--pod" data-kc-target="kc-pod" data-kc-link="proxy">Pod</button>
+      </div>
+    </div>
+    <div class="kc__row kc__row--center">
+      <button type="button" class="kc__tile" data-kc-target="kc-kube-proxy" data-kc-anchor="proxy" data-kc-link="lb">kube-proxy</button>
+    </div>
+  </section>
+  </div>
+  </section>
+  <div class="kc__outside">
+    <button type="button" class="kc__tile kc__tile--outside" data-kc-target="kc-load-balancer" data-kc-anchor="lb">Load Balancer</button>
+    <button type="button" class="kc__tile kc__tile--outside kc__tile--icon" data-kc-target="kc-anfragen" data-kc-link="lb" data-kc-heads="start">
+      <svg class="kc__icon" viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="41" rx="3"/><path d="M1.5 11h61"/><circle cx="7" cy="6.3" r="1.6"/><circle cx="12" cy="6.3" r="1.6"/><circle cx="17" cy="6.3" r="1.6"/><rect x="23" y="3.8" width="34" height="5" rx="2.5"/><path d="M9 19h30M9 25h46M9 31h38"/></svg>
+      <span>Browser<br>Anfragen von außen</span>
+    </button>
+  </div>
 </div>
-<div class="skr-card">
-<h4 id="worker-nodes">Worker Nodes</h4>
-<p>Führen die eigentlichen Container aus – verpackt in Pods.</p>
-</div>
-</div>
-<link rel="stylesheet" href="../../skriptorium/diagrams.css?v=62eb1368">
-<figure class="skr-diagram">
-<img class="skr-diagram__light" src="../../skriptorium/diagrams/056f460fdbb27fbd.svg?v=1cbc2720" alt="Aufbau eines Kubernetes-Clusters – Die Control Plane mit API Server, etcd, Scheduler und Controller Manager steuert drei Worker Nodes. Auf jedem Worker Node laufen kubelet, kube-proxy und eine Container-Runtime sowie die Pods." width="1504" height="638" loading="lazy">
-<img class="skr-diagram__dark" src="../../skriptorium/diagrams/056f460fdbb27fbd-dark.svg?v=855bb426" alt="Aufbau eines Kubernetes-Clusters – Die Control Plane mit API Server, etcd, Scheduler und Controller Manager steuert drei Worker Nodes. Auf jedem Worker Node laufen kubelet, kube-proxy und eine Container-Runtime sowie die Pods." width="1504" height="638" loading="lazy">
-</figure>
-
-<p>Klapp die Bausteine auf – erst die der Control Plane, dann die der Worker Nodes.</p>
-<h3 id="control-plane">Control Plane</h3>
-<div class="skr-tabs">
-<details class="skr-tabs__panel" name="control-plane" open>
-<summary>API Server</summary>
+<ol class="kc__legend">
+<li><strong>Control Plane:</strong> Scheduler, Controller Manager und etcd sprechen nur mit dem <strong>API Server</strong> – nie untereinander.</li>
+<li><strong>Deine CLI:</strong> <code>kubectl</code> bzw. <code>oc</code> spricht nur mit dem <strong>API Server</strong>.</li>
+<li><strong>Control Plane ↔ Worker Node:</strong> Der <strong>API Server</strong> spricht mit dem <strong>kubelet</strong> jedes Knotens. Der kubelet holt sich dort, welche Pods er starten soll, und meldet ihren Zustand zurück.</li>
+<li><strong>Auf dem Knoten:</strong> Der kubelet lässt die Pods von der <strong>Container-Runtime</strong> starten.</li>
+<li><strong>Von außen:</strong> Anfragen, etwa aus dem Browser, gehen an den <strong>Load Balancer</strong> außerhalb des Clusters, der sie auf die Knoten verteilt. Die Regeln des <strong>kube-proxy</strong> leiten sie dort an einen passenden Pod weiter.</li>
+</ol>
+<h3 class="kc__print-only">Alle Erläuterungen</h3>
+<div class="kc__details">
+<section class="kc__detail" id="kc-control-plane" role="dialog" aria-modal="true" aria-labelledby="kc-control-plane-title" tabindex="-1" hidden>
+<h4 id="kc-control-plane-title">Control Plane</h4>
+<p>Das <strong>Steuerzentrum</strong> des Clusters – früher auch „Master“ genannt. Sie verwaltet den
+Cluster, plant Workloads und überwacht laufend den Zustand. Hier laufen keine
+Anwendungen, sondern die Komponenten, die entscheiden, <strong>was wo laufen soll</strong>: API Server,
+etcd, Scheduler und Controller Manager.</p>
+<p>In Produktion besteht sie meist aus drei Maschinen, damit der Cluster steuerbar bleibt,
+wenn eine ausfällt.</p>
+</section>
+<section class="kc__detail" id="kc-api-server" role="dialog" aria-modal="true" aria-labelledby="kc-api-server-title" tabindex="-1" hidden>
+<h4 id="kc-api-server-title">API Server</h4>
 <p>Die <strong>zentrale Schnittstelle</strong> des Clusters. Jede Interaktion – ob über <code>kubectl</code>,
 <code>oc</code>, die Web Console oder andere Komponenten – läuft über den API Server. Er
 validiert und verarbeitet Anfragen und schreibt den gewünschten Zustand in etcd.</p>
-</details>
-<details class="skr-tabs__panel" name="control-plane">
-<summary>etcd</summary>
+</section>
+<section class="kc__detail" id="kc-etcd" role="dialog" aria-modal="true" aria-labelledby="kc-etcd-title" tabindex="-1" hidden>
+<h4 id="kc-etcd-title">etcd</h4>
 <p>Von <code>/etc</code> + <em>distributed</em> – ein „verteiltes Konfigurationsverzeichnis“. Ein verteilter
 <strong>Key-Value-Store</strong>, der den <strong>gesamten Cluster-Zustand</strong> persistent speichert:
 Deployments, Pods, ConfigMaps, Secrets und so weiter.</p>
 <p>Nur der API Server greift direkt auf etcd zu. Fällt etcd aus, ist der Cluster
 effektiv blind.</p>
-</details>
-<details class="skr-tabs__panel" name="control-plane">
-<summary>Scheduler</summary>
+</section>
+<section class="kc__detail" id="kc-scheduler" role="dialog" aria-modal="true" aria-labelledby="kc-scheduler-title" tabindex="-1" hidden>
+<h4 id="kc-scheduler-title">Scheduler</h4>
 <p>Beobachtet neu erstellte Pods, die noch keinem Knoten zugewiesen sind, und entscheidet
 anhand von Ressourcen, Constraints und Affinitätsregeln, <strong>auf welchem Worker Node</strong> ein
 Pod platziert wird.</p>
-</details>
-<details class="skr-tabs__panel" name="control-plane">
-<summary>Controller Manager</summary>
+</section>
+<section class="kc__detail" id="kc-controller-manager" role="dialog" aria-modal="true" aria-labelledby="kc-controller-manager-title" tabindex="-1" hidden>
+<h4 id="kc-controller-manager-title">Controller Manager</h4>
 <p>Führt eine Sammlung von Controllern aus, die kontinuierlich den <strong>Ist-Zustand</strong> des
 Clusters mit dem <strong>Soll-Zustand</strong> abgleichen. Beispiele: Der ReplicaSet-Controller
 stellt sicher, dass die gewünschte Anzahl Pods läuft; der Node-Controller erkennt
 ausgefallene Knoten.</p>
-</details>
-</div>
-<h3 id="worker-nodes">Worker Nodes</h3>
-<div class="skr-tabs">
-<details class="skr-tabs__panel" name="worker-node" open>
-<summary>kubelet</summary>
+</section>
+<section class="kc__detail" id="kc-worker-node" role="dialog" aria-modal="true" aria-labelledby="kc-worker-node-title" tabindex="-1" hidden>
+<h4 id="kc-worker-node-title">Worker Node</h4>
+<p>Eine Maschine – physisch oder virtuell –, die die <strong>eigentlichen Container ausführt</strong>,
+verpackt in Pods. Auf jedem Worker Node laufen dieselben Bausteine: kubelet, kube-proxy
+und eine Container-Runtime.</p>
+<p>Ein Cluster hat meist viele Worker Nodes; das Bild zeigt zwei. Fällt einer aus, startet
+Kubernetes seine Pods auf den übrigen neu. Mehr Last? Dann kommen Knoten dazu.</p>
+</section>
+<section class="kc__detail" id="kc-kubelet" role="dialog" aria-modal="true" aria-labelledby="kc-kubelet-title" tabindex="-1" hidden>
+<h4 id="kc-kubelet-title">kubelet</h4>
 <p>Der <strong>Node-Agent</strong> – der Prozess, über den sich ein Knoten steuern lässt. Der kubelet
 läuft auf jedem Worker Node und startet die vom Scheduler zugewiesenen Pods, überwacht
 sie und startet sie bei Bedarf neu. Er spricht mit dem API Server, meldet den Zustand
 des Knotens und seiner Pods und steuert die Container-Runtime.</p>
-</details>
-<details class="skr-tabs__panel" name="worker-node">
-<summary>kube-proxy</summary>
-<p>Der <strong>Netzwerk-Proxy</strong> auf jedem Knoten. Er setzt die Service-Abstraktion von
-Kubernetes um, indem er Netzwerkregeln (iptables/IPVS) verwaltet, die eingehenden
-Traffic an die richtigen Pods weiterleiten – auch über Knotengrenzen hinweg.</p>
-</details>
-<details class="skr-tabs__panel" name="worker-node">
-<summary>Container-Runtime</summary>
+</section>
+<section class="kc__detail" id="kc-kube-proxy" role="dialog" aria-modal="true" aria-labelledby="kc-kube-proxy-title" tabindex="-1" hidden>
+<h4 id="kc-kube-proxy-title">kube-proxy</h4>
+<p>Der <strong>Netzwerk-Baustein</strong> auf jedem Knoten. Er liest beim API Server mit, welche
+<strong>Services</strong> es gibt und welche Pods dahinterstehen, und setzt daraus Netzwerkregeln
+(iptables/IPVS) auf dem Knoten. Diese Regeln leiten eine Anfrage an einen Service an einen
+passenden Pod weiter – auch auf einen anderen Knoten.</p>
+<p>Das gilt für <strong>jede</strong> Anfrage an einen Service: von einem anderen Pod im Cluster ebenso wie
+von außen, wenn der Load Balancer sie auf den Knoten geschickt hat. Trotz des Namens steht
+kube-proxy selbst meist nicht im Weg der Anfrage – er schreibt nur die Regeln.</p>
+</section>
+<section class="kc__detail" id="kc-runtime" role="dialog" aria-modal="true" aria-labelledby="kc-runtime-title" tabindex="-1" hidden>
+<h4 id="kc-runtime-title">Container-Runtime</h4>
 <p>Die Software, die Container tatsächlich startet und ausführt. Kubernetes unterstützt
 jede Runtime, die das <strong>Container Runtime Interface (CRI)</strong> implementiert, zum Beispiel
 <strong>containerd</strong> oder <strong>CRI-O</strong> (von OpenShift verwendet).</p>
-</details>
-<details class="skr-tabs__panel" name="worker-node">
-<summary>Pod</summary>
+</section>
+<section class="kc__detail" id="kc-pod" role="dialog" aria-modal="true" aria-labelledby="kc-pod-title" tabindex="-1" hidden>
+<h4 id="kc-pod-title">Pod</h4>
 <p>Die <strong>kleinste bereitstellbare Einheit</strong>. Ein Pod enthält einen oder mehrere Container,
 die sich einen Netzwerk-Namespace teilen und über <code>localhost</code> miteinander sprechen
 können. Pods legt man in der Regel nicht direkt an, sondern lässt sie von einem
 Deployment verwalten – mehr dazu unter
 <a class="skr-doclink skr-doclink--visualization" href="../../shared/visualisierungen/kubernetes-ressourcen/">Kubernetes-Ressourcen</a>.</p>
-</details>
+</section>
+<section class="kc__detail" id="kc-cli" role="dialog" aria-modal="true" aria-labelledby="kc-cli-title" tabindex="-1" hidden>
+<h4 id="kc-cli-title">Deine CLI: kubectl / oc</h4>
+<p>Das Kommandozeilenwerkzeug auf Deinem Rechner. Es spricht <strong>ausschließlich mit dem API
+Server</strong> – über HTTPS, mit der Adresse und den Zugangsdaten aus der kubeconfig. Nie mit
+etcd, nie direkt mit einem Knoten.</p>
+<p>Auch <code>kubectl logs</code> und <code>kubectl exec</code> gehen diesen Weg: Der API Server reicht die
+Anfrage an den kubelet des Knotens weiter, auf dem der Pod läuft. Die Befehle stehen im
+<a class="skr-doclink skr-doclink--visualization" href="../../shared/visualisierungen/cli-spickzettel.html">CLI Cheatsheet</a>.</p>
+</section>
+<section class="kc__detail" id="kc-load-balancer" role="dialog" aria-modal="true" aria-labelledby="kc-load-balancer-title" tabindex="-1" hidden>
+<h4 id="kc-load-balancer-title">Load Balancer</h4>
+<p>Der Eingang von außen. Er verteilt eingehende Anfragen auf die Worker Nodes; fällt ein
+Knoten aus, schickt er nichts mehr dorthin.</p>
+<p><strong>Kubernetes bestellt ihn, betreibt ihn aber nicht.</strong> Wer einen Service vom Typ
+<code>LoadBalancer</code> anlegt, beschreibt nur den Wunsch. In der Cloud legt der Anbieter daraufhin
+einen Load Balancer an – außerhalb des Clusters, mit eigener Adresse. Im eigenen
+Rechenzentrum stellt ihn die Infrastruktur, oder ein Zusatz wie MetalLB übernimmt die
+Aufgabe im Cluster selbst.</p>
+<p>Meist steht dahinter <strong>ein</strong> zentraler Eingang für viele Anwendungen – ein
+Ingress-Controller oder bei OpenShift der Router –, der nach Hostname und Pfad an den
+richtigen Service weiterleitet.</p>
+</section>
+<section class="kc__detail" id="kc-anfragen" role="dialog" aria-modal="true" aria-labelledby="kc-anfragen-title" tabindex="-1" hidden>
+<h4 id="kc-anfragen-title">Browser – Anfragen von außen</h4>
+<p>Alles, was von außerhalb des Clusters kommt und eine Anwendung erreichen will – etwa der
+Browser, der eine Webanwendung aufruft. Die Anfrage kennt weder Knoten noch Pods, nur
+eine Adresse; der Load Balancer und die Regeln des kube-proxy bringen sie zu einem Pod.</p>
+<p>Nicht hier entlang geht <code>kubectl</code>: Es spricht direkt mit dem API Server der Control Plane.</p>
+</section>
 </div>
 <h2 id="kubectl">Die Kommandozeile: kubectl</h2>
 <p>Mit einem Kubernetes-Cluster sprichst Du über das Kommandozeilenwerkzeug <strong>kubectl</strong>.
@@ -227,8 +346,8 @@ kubectl apply -f deployment.yaml
 # Logs eines Pods anzeigen
 kubectl logs &lt;pod-name&gt;
 </code></pre>
-<p>Eine Übersicht der wichtigsten Befehle – für <code>kubectl</code> und <code>oc</code> nebeneinander – steht
-im <a class="skr-doclink skr-doclink--visualization" href="../../shared/visualisierungen/cli-spickzettel.html">Spickzettel: kubectl und oc</a>. Kubernetes verwaltet Anwendungen
+<p>Eine Übersicht der wichtigsten Befehle – für <code>kubectl</code> und <code>oc</code> – steht
+im <a class="skr-doclink skr-doclink--visualization" href="../../shared/visualisierungen/cli-spickzettel.html">CLI Cheatsheet</a>. Kubernetes verwaltet Anwendungen
 über <strong>deklarative Ressourcen</strong> wie Pods, Deployments, Services und ConfigMaps; sie
 erklärt die Seite <a class="skr-doclink skr-doclink--visualization" href="../../shared/visualisierungen/kubernetes-ressourcen/">Kubernetes-Ressourcen</a>.</p>
 <h2 id="docker-vs-kubernetes">Docker und Kubernetes – wofür was?</h2>
@@ -311,8 +430,8 @@ erklärt die Seite <a class="skr-doclink skr-doclink--visualization" href="../..
 <p>Docker und Kubernetes sind <strong>keine Konkurrenten</strong>:</p>
 <link rel="stylesheet" href="../../skriptorium/diagrams.css?v=62eb1368">
 <figure class="skr-diagram">
-<img class="skr-diagram__light" src="../../skriptorium/diagrams/2b59cc2027043df0.svg?v=33c1496f" alt="Vom Dockerfile in den Cluster – Docker baut aus dem Dockerfile ein Image, das Image wird in eine Registry gepusht, Kubernetes zieht es von dort und führt es im Cluster aus." width="1253" height="98" loading="lazy">
-<img class="skr-diagram__dark" src="../../skriptorium/diagrams/2b59cc2027043df0-dark.svg?v=d1acdb08" alt="Vom Dockerfile in den Cluster – Docker baut aus dem Dockerfile ein Image, das Image wird in eine Registry gepusht, Kubernetes zieht es von dort und führt es im Cluster aus." width="1253" height="98" loading="lazy">
+<img class="skr-diagram__light" src="../../skriptorium/diagrams/2b59cc2027043df0.svg?v=e4a2ab77" alt="Vom Dockerfile in den Cluster – Docker baut aus dem Dockerfile ein Image, das Image wird in eine Registry gepusht, Kubernetes zieht es von dort und führt es im Cluster aus." width="1253" height="98" loading="lazy">
+<img class="skr-diagram__dark" src="../../skriptorium/diagrams/2b59cc2027043df0-dark.svg?v=74734553" alt="Vom Dockerfile in den Cluster – Docker baut aus dem Dockerfile ein Image, das Image wird in eine Registry gepusht, Kubernetes zieht es von dort und führt es im Cluster aus." width="1253" height="98" loading="lazy">
 </figure>
 
 <ol>
