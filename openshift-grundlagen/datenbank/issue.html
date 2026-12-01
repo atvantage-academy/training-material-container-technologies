@@ -42,7 +42,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=79889acf" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=e24c7626" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -97,7 +97,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=79889acf"
+     data-index="../../skriptorium/search/de.json?v=e24c7626"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -196,6 +196,12 @@
 <strong>Parameter</strong> – nicht den Weg. Überleg selbst, mit welchen Kubernetes-Ressourcen Du
 das umsetzt. Alles, was Du dafür brauchst, kennst Du aus den bisherigen Übungen oder
 findest es in den verlinkten Quellen dieser Übung und mit <code>oc explain</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Zuerst das Ziel ansehen:</strong> Was das Image braucht – Umgebungsvariablen,
+Datenverzeichnis, Init-Skripte, Port – zeigt
+<a class="skr-doclink skr-doclink--visualization" href="../../shared/visualisierungen/postgresql-image.html">Das PostgreSQL-Image</a>. Damit kommst Du auch ohne die
+Schritte unten ans Ziel.</p>
 </blockquote>
 <h2 id="arbeitsschritte">Arbeitsschritte</h2>
 <h3 id="die-datenbank-bereitstellen">Die Datenbank bereitstellen</h3>
@@ -569,6 +575,7 @@ Unterverzeichnis aus <code>PGDATA</code> löst beides.</p>
   <div class="skr-guide-side skr-guide-side--bordered">
     <div class="skr-guide-side__label">Weiterführende Informationen</div>
     <div class="skr-guide-side__links">
+      <a href="../../shared/visualisierungen/postgresql-image.html"><span>Das PostgreSQL-Image</span></a>
       <a href="../../shared/visualisierungen/postgresql-auf-kubernetes.html"><span>PostgreSQL auf Kubernetes</span></a>
       <a href="../../shared/visualisierungen/secrets-sicherheit.html"><span>Sind Secrets sicher?</span></a>
       <a href="../../shared/schulungsumgebung/"><span>Schulungsumgebung</span></a>
