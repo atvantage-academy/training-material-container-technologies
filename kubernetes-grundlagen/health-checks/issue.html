@@ -42,7 +42,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=e24c7626" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=70889324" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -97,7 +97,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=e24c7626"
+     data-index="../../skriptorium/search/de.json?v=70889324"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -223,6 +223,10 @@ und welches Kommando dafür passt – Tipp: <code>pg_isready</code>.</p>
 <h3 id="das-verhalten-beobachten">Das Verhalten beobachten</h3>
 <p>Lass in einem eigenen Terminal den Watch laufen (Ende mit Strg+C):</p>
 <pre><code class="language-bash">kubectl get pods -w
+</code></pre>
+<p>Verfolge in einem weiteren Terminal die Events des Backend-Pods – dort erscheint jeder
+Fehlschlag einer Probe, sobald er passiert:</p>
+<pre><code class="language-bash">kubectl get events --field-selector involvedObject.name=&lt;backend-pod-name&gt; --watch
 </code></pre>
 <p>Stopp die Datenbank, indem Du ihr Deployment auf null Pods skalierst:</p>
 <pre><code class="language-bash">kubectl scale deployment postgres --replicas=0

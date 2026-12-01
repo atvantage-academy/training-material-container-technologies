@@ -41,7 +41,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=e24c7626" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=70889324" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -62,7 +62,7 @@
   <div class="skr-stage__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=e24c7626"
+     data-index="../../skriptorium/search/de.json?v=70889324"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -170,8 +170,8 @@ zurück.</p>
 <h2 id="zusammenspiel">Zusammenspiel</h2>
 <link rel="stylesheet" href="../../skriptorium/diagrams.css?v=62eb1368">
 <figure class="skr-diagram">
-<img class="skr-diagram__light" src="../../skriptorium/diagrams/c3d48929c33f4d13.svg?v=1efe7c77" alt="Zusammenspiel der drei Probes – Nach dem Start des Containers läuft zuerst die Startup-Probe. Schlägt sie fehl, wird der Container neu gestartet. Ist sie erfolgreich, laufen Liveness- und Readiness-Probe parallel. Schlägt die Liveness-Probe fehl, wird der Container neu gestartet. Schlägt die Readiness-Probe fehl, wird der Pod aus dem Service genommen, ohne Neustart." width="942" height="677" loading="lazy">
-<img class="skr-diagram__dark" src="../../skriptorium/diagrams/c3d48929c33f4d13-dark.svg?v=97275a94" alt="Zusammenspiel der drei Probes – Nach dem Start des Containers läuft zuerst die Startup-Probe. Schlägt sie fehl, wird der Container neu gestartet. Ist sie erfolgreich, laufen Liveness- und Readiness-Probe parallel. Schlägt die Liveness-Probe fehl, wird der Container neu gestartet. Schlägt die Readiness-Probe fehl, wird der Pod aus dem Service genommen, ohne Neustart." width="942" height="677" loading="lazy">
+<img class="skr-diagram__light" src="../../skriptorium/diagrams/c3d48929c33f4d13.svg?v=7c5aa977" alt="Zusammenspiel der drei Probes – Nach dem Start des Containers läuft zuerst die Startup-Probe. Schlägt sie fehl, wird der Container neu gestartet. Ist sie erfolgreich, laufen Liveness- und Readiness-Probe parallel. Schlägt die Liveness-Probe fehl, wird der Container neu gestartet. Schlägt die Readiness-Probe fehl, wird der Pod aus dem Service genommen, ohne Neustart." width="942" height="677" loading="lazy">
+<img class="skr-diagram__dark" src="../../skriptorium/diagrams/c3d48929c33f4d13-dark.svg?v=c356e99f" alt="Zusammenspiel der drei Probes – Nach dem Start des Containers läuft zuerst die Startup-Probe. Schlägt sie fehl, wird der Container neu gestartet. Ist sie erfolgreich, laufen Liveness- und Readiness-Probe parallel. Schlägt die Liveness-Probe fehl, wird der Container neu gestartet. Schlägt die Readiness-Probe fehl, wird der Pod aus dem Service genommen, ohne Neustart." width="942" height="677" loading="lazy">
 </figure>
 
 <p>Liveness- und Readiness-Probe laufen <strong>parallel</strong>, während der ganzen Lebensdauer des
@@ -285,9 +285,9 @@ verzögern das Erkennen echter Probleme.</p>
 			</tr>
 			<tr>
 					<td><strong>Spring-Boot-Backend</strong></td>
-					<td><code>httpGet</code> auf <code>/actuator/health/liveness</code>, Port 8080</td>
-					<td><code>httpGet</code> auf <code>/actuator/health/liveness</code>, Port 8080</td>
-					<td><code>httpGet</code> auf <code>/actuator/health/readiness</code>, Port 8080 (prüft auch die DB-Verbindung)</td>
+					<td><code>httpGet</code> auf <code>/actuator/health/liveness</code>, Port 9000</td>
+					<td><code>httpGet</code> auf <code>/actuator/health/liveness</code>, Port 9000</td>
+					<td><code>httpGet</code> auf <code>/actuator/health/readiness</code>, Port 9000 (prüft auch die DB-Verbindung)</td>
 			</tr>
 			<tr>
 					<td><strong>PostgreSQL</strong></td>
@@ -297,6 +297,13 @@ verzögern das Erkennen echter Probleme.</p>
 			</tr>
 	</tbody>
 </table>
+<div class="skr-callout skr-callout--info">
+<p><strong>Anwendungsport und Management-Port trennen.</strong> Die Anwendung antwortet auf Port 8080,
+Health-Endpunkte und andere Management-Endpunkte liegen auf Port 9000. Der Service und
+damit Ingress oder Route geben nur den Anwendungsport nach außen frei – die
+Management-Endpunkte bleiben intern. Die Probes erreichen sie trotzdem, weil kubelet den
+Pod direkt anspricht. Wie Du den Port einstellst, steht unten bei Quarkus und Spring Boot.</p>
+</div>
 <div class="skr-accordion">
 <h3 id="nginx">NGINX</h3>
 <p>NGINX startet sehr schnell, eine Startup-Probe ist nicht nötig. Liveness- und
@@ -305,9 +312,32 @@ Readiness-Probe dürfen gleich sein – NGINX funktioniert oder eben nicht.</p>
 <p>Quarkus bietet mit SmallRye Health eigene Endpunkte auf einem <strong>eigenen
 Management-Port (9000)</strong>. Die Readiness-Probe prüft zusätzlich Abhängigkeiten wie die
 Verbindung zur Datenbank.</p>
+<p>Den Management-Port schalten diese Properties in der <code>application.properties</code> ein:</p>
+<pre><code class="language-properties">quarkus.management.enabled=true
+quarkus.management.port=9000
+</code></pre>
+<p>Der Port lässt sich auch beim Start über eine Umgebungsvariable setzen, etwa im
+Deployment:</p>
+<pre><code class="language-yaml">env:
+  - name: QUARKUS_MANAGEMENT_PORT
+    value: &quot;9000&quot;
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> <code>quarkus.management.enabled</code> wird beim Bauen festgelegt. Ob es einen
+Management-Port gibt, entscheidet also das Image; per Umgebungsvariable lässt sich nur
+der Port ändern.</p>
+</blockquote>
 <h3 id="spring-boot">Spring Boot</h3>
 <p>Spring Boot bietet über Actuator ähnliche Endpunkte. Seit Version 2.3 gibt es Liveness
 und Readiness als eigene Health Groups.</p>
+<p>Den Management-Port und die Probe-Endpunkte legen diese Properties in der
+<code>application.properties</code> fest:</p>
+<pre><code class="language-properties">management.server.port=9000
+management.endpoint.health.probes.enabled=true
+</code></pre>
+<p><code>management.endpoint.health.probes.enabled</code> schaltet die Endpunkte
+<code>/actuator/health/liveness</code> und <code>/actuator/health/readiness</code> auch außerhalb von
+Kubernetes ein; im Cluster erkennt Spring Boot das von selbst.</p>
 <h3 id="postgresql">PostgreSQL</h3>
 <p>PostgreSQL hat keine HTTP-Endpunkte. Deshalb prüft <code>exec</code> mit dem mitgelieferten
 Werkzeug <code>pg_isready</code>.</p>
