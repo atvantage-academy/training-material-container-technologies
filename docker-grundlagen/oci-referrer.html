@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../">
+<meta name="skr-scope" content="training-concept-container-technologies">
+<script src="../skriptorium/skr.js?v=597e5686"></script>
+<title>OCI Referrer · Containertechnologien (Academy)</title>
+<meta name="description" content="Wie Signaturen, Stücklisten und Prüfberichte neben einem Image in der Registry liegen, ohne es zu verändern – und wie ORAS sie anzeigt, anhängt und holt.">
+
+<meta property="og:site_name" content="Containertechnologien (Academy)">
+<meta property="og:title" content="OCI Referrer">
+<meta property="og:description" content="Wie Signaturen, Stücklisten und Prüfberichte neben einem Image in der Registry liegen, ohne es zu verändern – und wie ORAS sie anzeigt, anhängt und holt.">
+<meta property="og:type" content="website">
+<link rel="preload" href="../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../skriptorium/components.css?v=e3b517fb">
+<link rel="stylesheet" href="../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../skriptorium/linkmarks.css?v=1643f80a">
+<link rel="stylesheet" href="../skriptorium/site.css?v=825d2514">
+<link rel="stylesheet" href="../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" media="print" href="../skriptorium/print.css?v=f344e618">
+<meta name="generator" content="Skriptorium 2.0.0-rc.25">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"tabs-platform","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.25","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.25"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Wie Signaturen, Stücklisten und Prüfberichte neben einem Image in der Registry liegen, ohne es zu verändern – und wie ORAS sie anzeigt, anhängt und holt.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageAssets":[{"path":"docker-grundlagen/oci-referrer.css","src":"oci-referrer.css","type":"style"}],"pageId":"docker-grundlagen-oci-referrer","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"OCI Referrer","topics":null,"untranslated":null,"url":"/docker-grundlagen/oci-referrer.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
+
+<script src="../skriptorium/client.js?v=e9b75088" defer></script>
+<script src="../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../" data-index="../skriptorium/search/de.json?v=8919774d" defer></script>
+<link rel="stylesheet" href="../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../themes/atvantage/assets/icon-16.png">
+
+<link rel="stylesheet" href="../skriptorium/stage.css?v=d27e4af2">
+<script src="../skriptorium/stage.js?v=18edfff2" defer></script>
+
+<link rel="stylesheet" href="../docker-grundlagen/oci-referrer.css?v=5767fc56">
+
+</head>
+<body class="skr-stage" data-skr-layout="didaktikon.visualization" data-skr-layouts="didaktikon.visualization skriptorium.stage" data-skr-lang="de" data-skr-stage-home="../" data-skr-audience="learner">
+  <a class="skr-skip-link" href="#skr-stage-main">Zum Inhalt springen</a>
+  
+<header class="skr-stage__bar">
+  <div class="skr-reading-progress" aria-hidden="true"></div>
+  <img class="skr-stage__logo" src="../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-stage__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span><span class="skr-stage__title">OCI Referrer</span>
+  <div class="skr-stage__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../skriptorium/search/de.json?v=8919774d"
+     data-base="../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../skriptorium/search.js?v=679c2a13" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<button type="button" class="skr-tool skr-tool--print"
+        data-skr-print=""
+        title="Diese Seite drucken" aria-label="Diese Seite drucken"></button>
+<button type="button" class="skr-tool skr-tool--full"
+        data-skr-stage-full=""
+        title="Vollbild (Taste F)" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
+        ><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+  <button type="button" class="skr-stage__nav skr-stage__close" data-skr-stage-close hidden
+        title="Schließen" aria-label="Schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+</header>
+  
+  <main class="skr-stage__main" id="skr-stage-main">
+    <h1 id="oci-referrer">OCI Referrer</h1>
+<p>Ein Image in der Registry ist durch seinen <strong>Digest</strong> festgelegt – ändert sich ein Byte, ist es
+ein anderes Image. Was aber, wenn Du <strong>nachträglich</strong> etwas über dieses Image ablegen willst: wer
+es signiert hat, welche Pakete darin stecken, was ein Scan gefunden hat? Ins Image hinein geht
+das nicht, ohne den Digest zu ändern. <strong>Referrer</strong> sind die Antwort: eigene kleine Artefakte im
+selben Repository, die auf das Image <strong>verweisen</strong>.</p>
+<h2 id="wofuer">Wofür braucht man das?</h2>
+<div class="ref__bild" role="group" aria-label="Schaubild: ein Image mit drei Referrern, die über das Feld subject auf es verweisen">
+  <p class="ref__repo"><code>registry.example.com/meine-firma/meine-website</code></p>
+  <div class="ref__subject">
+    <span class="ref__label">Image (Manifest)</span>
+    <code>sha256:3f9a…</code>
+    <span class="ref__hint">Tag <code>1.0.1</code> zeigt hierher</span>
+  </div>
+  <ul class="ref__list">
+    <li class="ref__item"><span class="ref__label">Signatur</span><code>subject: sha256:3f9a…</code></li>
+    <li class="ref__item"><span class="ref__label">SBOM</span><code>subject: sha256:3f9a…</code></li>
+    <li class="ref__item"><span class="ref__label">Prüfbericht</span><code>subject: sha256:3f9a…</code></li>
+  </ul>
+</div>
+<div class="skr-grid">
+<div class="skr-card">
+<h3 id="das-image-bleibt-wie-es-ist">Das Image bleibt, wie es ist</h3>
+<p>Ein Referrer ist ein eigenes Manifest. Das Image und sein Digest ändern sich nicht – eine
+Signatur auf diesen Digest bleibt gültig, auch wenn später eine Stückliste dazukommt.</p>
+</div>
+<div class="skr-card">
+<h3 id="die-richtung-vom-anhang-zum-image">Die Richtung: vom Anhang zum Image</h3>
+<p>Der Referrer trägt im Feld <code>subject</code> den Digest des Images, auf das er sich bezieht. Das Image
+weiß von seinen Anhängen nichts; deshalb lassen sie sich jederzeit ergänzen.</p>
+</div>
+<div class="skr-card">
+<h3 id="die-registry-findet-sie">Die Registry findet sie</h3>
+<p>Seit <strong>OCI 1.1</strong> fragt man die Registry über die <em>Referrers-API</em>: „Was verweist auf
+<code>sha256:3f9a…</code>?“ – auf Wunsch gefiltert nach Art (<code>artifactType</code>), etwa nur Signaturen.</p>
+</div>
+</div>
+<p><strong>Vorher</strong> half man sich mit einer Namenskonvention: Cosign legte die Signatur unter dem Tag
+<code>sha256-&lt;digest&gt;.sig</code> ab, eine Stückliste unter <code>….sbom</code>. Das funktioniert auf jeder
+Registry, füllt aber die Liste der Tags mit Hilfseinträgen, und die Registry selbst weiß nicht,
+dass beides zusammengehört. Registries ohne Referrers-API bedient OCI 1.1 weiter über einen
+Tag – dann einen Index unter <code>sha256-&lt;digest&gt;</code>, den die Werkzeuge selbst pflegen.</p>
+<h2 id="beispiele">Fallbeispiele</h2>
+<h3 id="signatur">Signatur</h3>
+<p>Der bekannteste Fall: Cosign und Notation legen die Signatur als Referrer ab, Cosign in neueren
+Versionen als <em>Sigstore-Bundle</em> (<code>application/vnd.dev.sigstore.bundle.v0.3+json</code>). Wie das
+Signieren abläuft und wer den Schlüssel hält, zeigt die Visualisierung
+<a class="skr-doclink skr-doclink--visualization" href="../docker-grundlagen/images-signieren.html">Images signieren</a>.</p>
+<h3 id="stückliste-sbom">Stückliste (SBOM)</h3>
+<p>Welche Pakete in welcher Version stecken im Image – als SPDX- oder CycloneDX-Dokument. Ist
+morgen eine Lücke in einer Bibliothek bekannt, sucht man in den Stücklisten statt in allen
+Images.</p>
+<h3 id="prüfbericht-und-vex">Prüfbericht und VEX</h3>
+<p>Das Ergebnis eines Schwachstellen-Scans, oder eine VEX-Aussage („betrifft uns nicht, weil …“).
+Weil der Scan später neu laufen kann, ohne das Image anzufassen, kommen solche Berichte
+typischerweise <strong>nach</strong> dem Build dazu.</p>
+<h3 id="herkunftsnachweis">Herkunftsnachweis</h3>
+<p>Wie, wo und aus welchem Quellstand das Image gebaut wurde (<em>Provenance</em>, etwa nach SLSA) – als
+signierte <strong>Attestierung</strong>, also Aussage plus Signatur in einem.</p>
+<h3 id="helm-charts">Helm-Charts</h3>
+<p>Ein Helm-Chart lässt sich selbst in einer OCI-Registry ablegen (<code>helm push … oci://…</code>) – es ist
+dann ein <strong>OCI-Artefakt</strong> wie ein Image, nur mit einer anderen Art. Helm legt dafür keine
+Referrer an. Aber: Weil der Chart einen Digest hat, kann er <strong>Subject</strong> sein – eine
+Cosign-Signatur oder eine Stückliste hängt an einem Chart genauso wie an einem Image.</p>
+<h3 id="und-was-nicht-dazugehört">Und was nicht dazugehört</h3>
+<p>Baut BuildKit mit <code>--sbom</code> oder <code>--provenance</code>, landen Stückliste und Herkunftsnachweis
+<strong>im Image-Index selbst</strong>, als weitere Einträge neben den Plattformen – nicht als Referrer.
+Sie lassen sich deshalb nur beim Build mitgeben, nicht nachträglich.</p>
+<h2 id="oras">ORAS – die Registry als Ablage</h2>
+<p><strong>ORAS</strong> steht für <em>OCI Registry As Storage</em>: Eine Registry kann mehr speichern als Images –
+beliebige Dateien als OCI-Artefakte. ORAS ist ein Projekt der CNCF, ein Kommandozeilenwerkzeug
+und eine Bibliothek, auf der andere Werkzeuge aufbauen. Für Referrer ist es das neutrale
+Werkzeug: Es zeigt, hängt an und holt, egal welches Werkzeug den Anhang erzeugt hat. Für die
+Anmeldung nutzt es dieselben Zugangsdaten wie <code>docker login</code>. Installation und alle Befehle stehen in der
+<a href="https://oras.land/docs/">Doku von ORAS</a>; die Referrers-API beschreibt die
+<a href="https://github.com/opencontainers/distribution-spec/blob/main/spec.md#listing-referrers">OCI Distribution Specification</a>.</p>
+<h3 id="ansehen-was-an-einem-image-hängt">Ansehen, was an einem Image hängt</h3>
+<pre><code class="language-bash">oras discover &lt;registry&gt;/&lt;deine-org&gt;/meine-website:1.0.1
+</code></pre>
+<p>Die Ausgabe ist ein Baum: oben das Image, darunter je Art die Referrer mit ihrem Digest und
+ihren Annotationen. Hier wurde das Image zweimal mit Cosign signiert – zwei Referrer derselben
+Art (Digests gekürzt):</p>
+<pre><code class="language-text">registry.example.com/meine-firma/meine-website@sha256:3f9a7c…e41a
+└── application/vnd.dev.sigstore.bundle.v0.3+json
+    ├── sha256:0b52d4…9c17
+    │   └── [annotations]
+    │       ├── dev.sigstore.bundle.content: dsse-envelope
+    │       ├── dev.sigstore.bundle.predicateType: https://sigstore.dev/cosign/sign/v1
+    │       └── org.opencontainers.image.created: &quot;2026-12-01T04:33:49Z&quot;
+    └── sha256:a81e60…27d3
+        └── [annotations]
+            ├── dev.sigstore.bundle.content: dsse-envelope
+            ├── dev.sigstore.bundle.predicateType: https://sigstore.dev/cosign/sign/v1
+            └── org.opencontainers.image.created: &quot;2026-12-01T04:45:15Z&quot;
+</code></pre>
+<p><code>cosign tree</code> zeigt dasselbe aus Sicht von Cosign.</p>
+<h3 id="eine-datei-als-referrer-anhängen">Eine Datei als Referrer anhängen</h3>
+<pre><code class="language-bash"># Eine Stückliste an das Image hängen – die Art bestimmst Du mit --artifact-type
+oras attach --artifact-type application/spdx+json &lt;registry&gt;/&lt;deine-org&gt;/meine-website:1.0.1 sbom.spdx.json
+</code></pre>
+<pre><code class="language-bash"># Nur Referrer einer Art anzeigen
+oras discover --artifact-type application/spdx+json &lt;registry&gt;/&lt;deine-org&gt;/meine-website:1.0.1
+</code></pre>
+<h3 id="einen-referrer-herunterladen">Einen Referrer herunterladen</h3>
+<pre><code class="language-bash"># Den Digest des Referrers liefert oras discover
+oras pull &lt;registry&gt;/&lt;deine-org&gt;/meine-website@sha256:&lt;digest-des-referrers&gt;
+</code></pre>
+<h3 id="image-samt-referrern-kopieren">Image samt Referrern kopieren</h3>
+<pre><code class="language-bash"># -r nimmt alle Referrer mit
+oras cp -r &lt;registry&gt;/&lt;deine-org&gt;/meine-website:1.0.1 &lt;andere-registry&gt;/&lt;deine-org&gt;/meine-website:1.0.1
+</code></pre>
+<div class="skr-callout skr-callout--warning">
+<p><strong>Achtung beim Umziehen.</strong> <code>docker image push</code> kennt keine Referrer. Wer ein Image so in eine
+andere Registry bringt, lässt Signatur, Stückliste und Prüfbericht zurück – und die Prüfung am
+Ziel schlägt fehl. <code>oras cp -r</code> oder <code>cosign copy</code> nehmen sie mit.</p>
+</div>
+
+  </main>
+  
+
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://www.atvantage.com</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../">
+<meta name="skr-scope" content="training-concept-container-technologies">
+<script src="../skriptorium/skr.js?v=597e5686"></script>
+<title>Images signieren · Containertechnologien (Academy)</title>
+<meta name="description" content="Warum eine Signatur zählt, wie Cosign ein Image signiert, wo die Signatur in der Registry liegt – und drei Wege, mit dem Schlüssel umzugehen.">
+
+<meta property="og:site_name" content="Containertechnologien (Academy)">
+<meta property="og:title" content="Images signieren">
+<meta property="og:description" content="Warum eine Signatur zählt, wie Cosign ein Image signiert, wo die Signatur in der Registry liegt – und drei Wege, mit dem Schlüssel umzugehen.">
+<meta property="og:type" content="website">
+<link rel="preload" href="../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../skriptorium/components.css?v=e3b517fb">
+<link rel="stylesheet" href="../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../skriptorium/linkmarks.css?v=1643f80a">
+<link rel="stylesheet" href="../skriptorium/site.css?v=825d2514">
+<link rel="stylesheet" href="../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" media="print" href="../skriptorium/print.css?v=f344e618">
+<meta name="generator" content="Skriptorium 2.0.0-rc.25">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"tabs-platform","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.25","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.25"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Warum eine Signatur zählt, wie Cosign ein Image signiert, wo die Signatur in der Registry liegt – und drei Wege, mit dem Schlüssel umzugehen.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageAssets":[{"path":"docker-grundlagen/images-signieren.css","src":"images-signieren.css","type":"style"}],"pageId":"docker-grundlagen-images-signieren","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Images signieren","topics":null,"untranslated":null,"url":"/docker-grundlagen/images-signieren.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
+
+<script src="../skriptorium/client.js?v=e9b75088" defer></script>
+<script src="../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../" data-index="../skriptorium/search/de.json?v=8919774d" defer></script>
+<link rel="stylesheet" href="../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../themes/atvantage/assets/icon-16.png">
+
+<link rel="stylesheet" href="../skriptorium/stage.css?v=d27e4af2">
+<script src="../skriptorium/stage.js?v=18edfff2" defer></script>
+
+<link rel="stylesheet" href="../docker-grundlagen/images-signieren.css?v=952eb3fd">
+
+</head>
+<body class="skr-stage" data-skr-layout="didaktikon.visualization" data-skr-layouts="didaktikon.visualization skriptorium.stage" data-skr-lang="de" data-skr-stage-home="../" data-skr-audience="learner">
+  <a class="skr-skip-link" href="#skr-stage-main">Zum Inhalt springen</a>
+  
+<header class="skr-stage__bar">
+  <div class="skr-reading-progress" aria-hidden="true"></div>
+  <img class="skr-stage__logo" src="../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-stage__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span><span class="skr-stage__title">Images signieren</span>
+  <div class="skr-stage__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../skriptorium/search/de.json?v=8919774d"
+     data-base="../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../skriptorium/search.js?v=679c2a13" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<button type="button" class="skr-tool skr-tool--print"
+        data-skr-print=""
+        title="Diese Seite drucken" aria-label="Diese Seite drucken"></button>
+<button type="button" class="skr-tool skr-tool--full"
+        data-skr-stage-full=""
+        title="Vollbild (Taste F)" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
+        ><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+  <button type="button" class="skr-stage__nav skr-stage__close" data-skr-stage-close hidden
+        title="Schließen" aria-label="Schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+</header>
+  
+  <main class="skr-stage__main" id="skr-stage-main">
+    <h1 id="images-signieren">Images signieren</h1>
+<p>Ein Image aus der Registry startest Du im Vertrauen darauf, dass es <strong>das</strong> Image ist, das
+jemand gebaut hat, und dass es auf dem Weg niemand verändert hat. Eine Signatur macht aus
+diesem Vertrauen etwas, das sich <strong>prüfen</strong> lässt.</p>
+<div class="skr-accordion">
+<h2 id="warum">Warum kann das wichtig sein?</h2>
+<p>Ein Tag ist ein <strong>beweglicher Zeiger</strong> – das hast Du beim Veröffentlichen mit <code>latest</code> gesehen.
+Wer in der Registry schreiben darf, kann ihn auf ein anderes Image zeigen lassen. <code>docker image pull</code>
+holt dann, ohne zu murren, was gerade dahinter steht.</p>
+<div class="skr-grid">
+<div class="skr-card">
+<h3 id="herkunft">Herkunft</h3>
+<p>Die Signatur sagt, <strong>wer</strong> das Image freigegeben hat: eine Person, ein Team oder die Pipeline
+der Firma. Ein Image ohne passende Signatur stammt nicht von dort.</p>
+</div>
+<div class="skr-card">
+<h3 id="unversehrtheit">Unversehrtheit</h3>
+<p>Signiert wird der <strong>Digest</strong> – die Prüfsumme über den Inhalt. Ändert sich auch nur ein Byte,
+passt die Signatur nicht mehr.</p>
+</div>
+<div class="skr-card">
+<h3 id="nachweis">Nachweis</h3>
+<p>Lieferkette, Audit, Vorgaben wie der Cyber Resilience Act: Wer belegen muss, woher eine
+Software stammt, braucht mehr als einen Tag-Namen.</p>
+</div>
+</div>
+<p>Typische Angriffe, gegen die das hilft: ein kompromittiertes Konto an der Registry, ein
+Image mit fast gleichem Namen (<code>meine-firma/backned</code>), ein Spiegel oder Proxy, der etwas
+anderes ausliefert.</p>
+<div class="skr-callout skr-callout--warning">
+<p><strong>Eine Signatur ist kein Gütesiegel.</strong> Sie sagt, <em>wer</em> ein Image freigegeben hat – nicht,
+ob es sicher ist. Eine Lücke im Basis-Image ist auch signiert noch da; dafür gibt es den
+Scan. Und <strong>Docker prüft Signaturen beim Start nicht von selbst:</strong> Geprüft wird dort, wo
+entschieden wird, was laufen darf – vor dem Deployment, auf einem Cluster etwa durch eine
+Zulassungsregel (Admission Policy).</p>
+</div>
+<h2 id="wie">Wie wird ein Image signiert?</h2>
+<ol class="sig__flow">
+  <li class="sig__step">
+    <span class="sig__step-title">Bauen und pushen</span>
+    <span class="sig__step-text">Das Image liegt in der Registry, erreichbar über einen Tag.</span>
+  </li>
+  <li class="sig__step">
+    <span class="sig__step-title">Digest bestimmen</span>
+    <span class="sig__step-text"><code>sha256:3f9a…</code> – eindeutig für genau diesen Inhalt.</span>
+  </li>
+  <li class="sig__step">
+    <span class="sig__step-title">Digest signieren</span>
+    <span class="sig__step-text">Mit dem privaten Schlüssel – oder keyless mit einer Identität.</span>
+  </li>
+  <li class="sig__step">
+    <span class="sig__step-title">Signatur ablegen</span>
+    <span class="sig__step-text">Als eigenes Artefakt im selben Repository der Registry.</span>
+  </li>
+  <li class="sig__step">
+    <span class="sig__step-title">Vor dem Start prüfen</span>
+    <span class="sig__step-text">Mit dem öffentlichen Schlüssel bzw. gegen die erwartete Identität.</span>
+  </li>
+</ol>
+<p><strong>Signiert wird der Digest, nie der Tag.</strong> Der Tag kann wandern, der Digest nicht – eine
+Signatur auf <code>1.0.0</code> wäre wertlos, sobald jemand den Tag verschiebt. Deshalb nennt man beim
+Signieren das Image mit <code>@sha256:…</code>; beim Prüfen darf ein Tag stehen, Cosign löst ihn zum
+Digest auf und prüft dessen Signatur.</p>
+<h2 id="ablage">Wo liegt die Signatur in der Registry?</h2>
+<p>Die Signatur ist selbst ein kleines <strong>OCI-Artefakt</strong> und liegt im <strong>selben Repository</strong> wie
+das Image. Eine eigene Ablage braucht es nicht – jede Registry, die OCI-Artefakte annimmt,
+kann Signaturen tragen.</p>
+<div class="sig__repo" role="group" aria-label="Schaubild: Repository mit Image und Signatur">
+  <p class="sig__repo-name"><code>registry.example.com/meine-firma/meine-website</code></p>
+  <div class="sig__repo-rows">
+    <div class="sig__item sig__item--tag"><span class="sig__label">Tag</span><code>1.0.0</code></div>
+    <span class="sig__arrow" aria-hidden="true">→</span>
+    <div class="sig__item sig__item--image"><span class="sig__label">Image (Manifest)</span><code>sha256:3f9a…</code></div>
+    <span class="sig__arrow sig__arrow--back" aria-hidden="true">←</span>
+    <div class="sig__item sig__item--sig"><span class="sig__label">Signatur (Referrer)</span><code>subject: sha256:3f9a…</code></div>
+  </div>
+</div>
+<ul>
+<li><strong>Als Referrer:</strong> Die Signatur verweist über ihr Feld <code>subject</code> auf den Digest des Images;
+die Registry liefert sie über die <em>Referrers-API</em> von OCI 1.1 aus. Cosign legt sie dabei
+als <em>Sigstore-Bundle</em> ab (<code>application/vnd.dev.sigstore.bundle.v0.3+json</code>), ein Hilfs-Tag
+entfällt. Was Referrer sonst noch tragen, zeigt die Übersicht
+<a class="skr-doclink skr-doclink--visualization" href="../docker-grundlagen/oci-referrer.html">OCI Referrer</a>.</li>
+<li><strong>Ohne Referrers-API</strong> führen die Werkzeuge die Liste selbst unter einem Tag
+<code>sha256-&lt;digest&gt;</code>.</li>
+<li><strong>Ältere Fassungen von Cosign</strong> legten die Signatur unter dem Tag <code>sha256-&lt;digest&gt;.sig</code>
+ab. Solche Tags begegnen Dir in bestehenden Repositories noch.</li>
+<li><strong>Keyless</strong> kommt ein Eintrag im öffentlichen <strong>Transparenzlog Rekor</strong> dazu – dazu mehr
+bei den <a href="#keyless">Szenarien</a>.</li>
+</ul>
+<p>Neben Signaturen hängen am selben Platz auch <strong>Attestierungen</strong>, etwa eine Stückliste (SBOM)
+oder ein Nachweis, wie das Image gebaut wurde.</p>
+<h2 id="cosign">Cosign als Werkzeug</h2>
+<p><a href="https://github.com/sigstore/cosign">Cosign</a> gehört zum Projekt
+<a href="https://docs.sigstore.dev/">Sigstore</a> der Open Source Security Foundation und ist das
+verbreitetste Werkzeug für Signaturen an Container-Images. Es ist ein einzelnes Programm
+und arbeitet direkt mit der Registry – die Anmeldung von <code>docker login</code> nutzt es mit.</p>
+<div class="skr-callout skr-callout--info">
+<p><strong>Zum Nachschlagen, nicht zum Abtippen im Kurs.</strong> Die Schulungsumgebung bringt Cosign nicht
+mit. Die Befehle zeigen, wie wenig es braucht.</p>
+</div>
+<h3 id="den-digest-eines-images-bestimmen">Den Digest eines Images bestimmen</h3>
+<pre><code class="language-bash"># Zeigt Repository und Digest des Images in der Registry
+docker image inspect --format '{{index .RepoDigests 0}}' &lt;dein-konto&gt;/meine-website:1.0.0
+</code></pre>
+<h3 id="ein-schlsselpaar-erzeugen">Ein Schlüsselpaar erzeugen</h3>
+<pre><code class="language-bash"># Fragt nach einem Passwort und legt cosign.key (privat) und cosign.pub (öffentlich) an
+cosign generate-key-pair
+</code></pre>
+<h3 id="signieren">Signieren</h3>
+<pre><code class="language-bash"># Signiert genau diesen Digest und legt die Signatur in der Registry ab
+cosign sign --key cosign.key &lt;dein-konto&gt;/meine-website@sha256:&lt;digest&gt;
+</code></pre>
+<h3 id="prfen">Prüfen</h3>
+<pre><code class="language-bash"># Prüft die Signatur mit dem öffentlichen Schlüssel – ein Tag genügt hier
+cosign verify --key cosign.pub &lt;dein-konto&gt;/meine-website:1.0.0
+</code></pre>
+<p>Passt die Signatur, gibt Cosign die geprüften Angaben aus; passt sie nicht oder fehlt sie,
+endet der Befehl mit einem Fehler. Genau das nutzt eine Prüfung vor dem Deployment.</p>
+<h3 id="ansehen-was-am-image-hngt">Ansehen, was am Image hängt</h3>
+<pre><code class="language-bash"># Listet Signaturen und Attestierungen, die an dem Image hängen
+cosign tree &lt;dein-konto&gt;/meine-website:1.0.0
+</code></pre>
+<h2 id="szenarien">Szenarien: Wer hält den Schlüssel?</h2>
+<p>Signieren ist in allen drei Fällen derselbe Befehl. Der Unterschied liegt darin, <strong>wo der
+private Schlüssel lebt</strong> – und damit darin, was eine Signatur später beweist.</p>
+<h3 id="keyless">Keyless – die Identität statt eines Schlüssels</h3>
+<p><strong>Wer signiert:</strong> eine Person mit ihrem Konto bei einem Identitätsanbieter – oder eine
+Pipeline mit ihrer eigenen Identität. Einen dauerhaften privaten Schlüssel gibt es nicht.</p>
+<p><strong>So läuft es:</strong> Cosign erzeugt einen Schlüssel nur für diesen einen Vorgang. Nach der
+Anmeldung (OpenID Connect) stellt die Zertifizierungsstelle <em>Fulcio</em> dazu ein Zertifikat
+aus, das wenige Minuten gilt und die Identität enthält. Die Signatur wird im Transparenzlog
+<em>Rekor</em> festgehalten; der Schlüssel ist danach weg.</p>
+<pre><code class="language-bash"># Öffnet die Anmeldung im Browser und signiert mit der angemeldeten Identität
+cosign sign &lt;dein-konto&gt;/meine-website@sha256:&lt;digest&gt;
+</code></pre>
+<pre><code class="language-bash"># Prüft, dass genau diese Identität bei genau diesem Anbieter signiert hat
+cosign verify --certificate-identity=&lt;deine-mail&gt; --certificate-oidc-issuer=&lt;anbieter-url&gt; &lt;dein-konto&gt;/meine-website:1.0.0
+</code></pre>
+<ul>
+<li><strong>Beweist:</strong> <em>Diese Identität</em> hat signiert – öffentlich nachvollziehbar im Log.</li>
+<li><strong>Stärke:</strong> kein Schlüssel, der verloren gehen oder abfließen kann; nichts zu rotieren.
+Eine Pipeline signiert mit ihrer Identität, ganz ohne geheime Variable.</li>
+<li><strong>Beachte:</strong> Der Eintrag in Rekor ist <strong>öffentlich</strong> – mit Identität und Image-Digest. Für
+interne Images ist das zu klären; die Alternative ist eine eigene Sigstore-Instanz.</li>
+</ul>
+<h3 id="pipeline">Firmenschlüssel in der Pipeline</h3>
+<p><strong>Wer signiert:</strong> die Build-Pipeline der Firma, mit <strong>einem</strong> Schlüssel, den sie als geheime
+Variable bekommt. Freigegeben ist, was durch diese Pipeline gelaufen ist.</p>
+<p><strong>So läuft es:</strong> Privater Schlüssel und sein Passwort liegen als geschützte Variablen in der
+Pipeline. Cosign liest den Schlüssel mit <code>env://</code> direkt aus der Umgebung – er landet nie
+als Datei auf dem Build-Rechner. Den öffentlichen Schlüssel bekommt jede Stelle, die prüft.</p>
+<pre><code class="language-bash"># In der Pipeline: COSIGN_PRIVATE_KEY und COSIGN_PASSWORD sind als geheime Variablen gesetzt
+cosign sign --yes --key env://COSIGN_PRIVATE_KEY &lt;registry&gt;/&lt;repository&gt;@sha256:&lt;digest&gt;
+</code></pre>
+<pre><code class="language-bash"># Überall, wo geprüft wird: mit dem öffentlichen Schlüssel der Firma
+cosign verify --key firma-cosign.pub &lt;registry&gt;/&lt;repository&gt;:&lt;tag&gt;
+</code></pre>
+<ul>
+<li><strong>Beweist:</strong> Das Image kam durch <em>unsere</em> Pipeline – nicht, welche Person es angestoßen hat.</li>
+<li><strong>Stärke:</strong> ein Schlüssel, ein öffentlicher Schlüssel zum Verteilen, einfache Regel: „Nur
+was die Firma signiert hat, läuft.“</li>
+<li><strong>Beachte:</strong> Wer an die Variable kommt, signiert im Namen der Firma. Der Schlüssel muss
+rotiert werden können, und jede prüfende Stelle braucht dann den neuen öffentlichen
+Schlüssel. Besser noch liegt er in einem Schlüsseldienst (KMS) und verlässt ihn nie –
+Cosign spricht ihn mit <code>--key</code> und einer Adresse wie <code>awskms://…</code>, <code>azurekms://…</code>,
+<code>gcpkms://…</code> oder <code>hashivault://…</code> an.</li>
+</ul>
+<h3 id="eigener-schluessel">Eigener privater Schlüssel</h3>
+<p><strong>Wer signiert:</strong> Du selbst, mit einem Schlüsselpaar, das Du mit <code>cosign generate-key-pair</code>
+erzeugt hast und auf Deinem Rechner hältst.</p>
+<pre><code class="language-bash"># Signiert mit Deinem eigenen Schlüssel
+cosign sign --key cosign.key &lt;dein-konto&gt;/meine-website@sha256:&lt;digest&gt;
+</code></pre>
+<ul>
+<li><strong>Beweist:</strong> Wer den Schlüssel hält – also Du –, hat dieses Image freigegeben.</li>
+<li><strong>Stärke:</strong> sofort einsatzbereit, ohne Infrastruktur; gut zum Ausprobieren, für eigene
+Projekte und kleine Teams.</li>
+<li><strong>Beachte:</strong> Du bist die Schlüsselverwaltung. Geht der private Schlüssel verloren, kannst
+Du nicht mehr signieren; fließt er ab, kann ihn niemand zentral sperren. Und alle, die
+prüfen, müssen Deinen öffentlichen Schlüssel kennen – und ihm vertrauen.</li>
+</ul>
+<h2 id="vergleich">Die drei Szenarien im Vergleich</h2>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>Keyless</th>
+					<th>Firmenschlüssel in der Pipeline</th>
+					<th>Eigener Schlüssel</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Privater Schlüssel</strong></td>
+					<td>nur für einen Vorgang, danach weg</td>
+					<td>geheime Variable oder KMS</td>
+					<td>Datei auf Deinem Rechner</td>
+			</tr>
+			<tr>
+					<td><strong>Die Signatur beweist</strong></td>
+					<td>diese Identität hat signiert</td>
+					<td>die Pipeline der Firma hat gebaut</td>
+					<td>der Halter des Schlüssels hat signiert</td>
+			</tr>
+			<tr>
+					<td><strong>Prüfen mit</strong></td>
+					<td>erwarteter Identität und Anbieter</td>
+					<td>öffentlichem Schlüssel der Firma</td>
+					<td>Deinem öffentlichen Schlüssel</td>
+			</tr>
+			<tr>
+					<td><strong>Größtes Risiko</strong></td>
+					<td>öffentliche Einträge im Log</td>
+					<td>abgeflossene Variable</td>
+					<td>verlorener oder abgeflossener Schlüssel</td>
+			</tr>
+			<tr>
+					<td><strong>Passt für</strong></td>
+					<td>Open Source, Pipelines mit eigener Identität</td>
+					<td>Firmen mit zentraler Freigabe</td>
+					<td>Ausprobieren, eigene Projekte</td>
+			</tr>
+	</tbody>
+</table>
+<div class="skr-callout skr-callout--info">
+<p><strong>Andere Werkzeuge, dieselbe Idee.</strong> <em>Notation</em> (Notary Project) signiert ebenfalls als
+OCI-Artefakt in der Registry und setzt auf Zertifikate. <em>Docker Content Trust</em>
+(<code>DOCKER_CONTENT_TRUST=1</code>) ist der ältere Weg von Docker und wird abgelöst – für neue
+Vorhaben ist er keine Empfehlung mehr.</p>
+</div>
+</div>
+
+  </main>
+  
+
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://www.atvantage.com</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+</body>
+</html>

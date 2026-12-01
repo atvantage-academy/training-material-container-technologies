@@ -1,0 +1,125 @@
+/* =========================================================================
+   IMAGES SIGNIEREN – zwei Schaubilder: der Ablauf (`sig__flow`) und das
+   Repository mit Tag, Image und Signatur (`sig__repo`). Alle Farben aus den
+   Tokens des Skriptoriums (`--skr-*`); schmal und im Druck untereinander.
+   ========================================================================= */
+
+/* --- Ablauf: fünf Schritte mit Pfeil dazwischen -------------------------- */
+.sig__flow {
+  list-style: none;
+  counter-reset: sig-step;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--skr-space-6);
+  margin: var(--skr-space-6) 0;
+  padding: 0;
+}
+
+.sig__step {
+  counter-increment: sig-step;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--skr-space-1);
+  margin: 0;
+  padding: var(--skr-space-3);
+  background: var(--skr-color-bg-subtle);
+  border: 1px solid var(--skr-color-border);
+  border-top: 4px solid var(--skr-color-accent);
+  border-radius: var(--skr-radius);
+}
+
+.sig__step-title {
+  font-weight: var(--skr-fw-bold);
+}
+
+.sig__step-title::before {
+  content: counter(sig-step) ". ";
+  color: var(--skr-color-accent);
+}
+
+.sig__step-text {
+  font-size: var(--skr-fs-sm);
+  color: var(--skr-color-ink-muted);
+}
+
+/* Der Pfeil zum nächsten Schritt sitzt in der Lücke rechts. */
+.sig__step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--skr-space-6));
+  width: var(--skr-space-6);
+  text-align: center;
+  transform: translateY(-50%);
+  color: var(--skr-color-ink-muted);
+  font-size: 1.25em;
+}
+
+/* --- Repository: Tag → Image ← Signatur ---------------------------------- */
+.sig__repo {
+  margin: var(--skr-space-6) 0;
+  padding: var(--skr-space-4);
+  border: 2px dashed var(--skr-color-border);
+  border-radius: var(--skr-radius);
+}
+
+.sig__repo-name {
+  margin: 0 0 var(--skr-space-3);
+  font-size: var(--skr-fs-sm);
+  color: var(--skr-color-ink-muted);
+}
+
+.sig__repo-rows {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--skr-space-3);
+}
+
+.sig__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--skr-space-1);
+  min-width: 10rem;
+  padding: var(--skr-space-3);
+  background: var(--skr-color-bg);
+  border: 2px solid var(--skr-color-border);
+  border-radius: var(--skr-radius);
+}
+
+.sig__item--image { border-color: var(--skr-color-accent); }
+
+.sig__item--sig { border-style: dashed; border-color: var(--skr-color-accent); }
+
+.sig__label {
+  font-size: var(--skr-fs-sm);
+  font-weight: var(--skr-fw-bold);
+  color: var(--skr-color-ink-muted);
+}
+
+.sig__arrow {
+  font-size: 1.5em;
+  color: var(--skr-color-ink-muted);
+}
+
+/* --- Schmal und im Druck: untereinander ---------------------------------- */
+@media (max-width: 60rem) {
+  .sig__flow { grid-template-columns: minmax(0, 1fr); gap: var(--skr-space-6); }
+  .sig__step:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    right: auto;
+    bottom: calc(-1 * var(--skr-space-6));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .sig__repo-rows { flex-direction: column; }
+  .sig__arrow { transform: rotate(90deg); }
+}
+
+@media print {
+  .sig__flow { grid-template-columns: minmax(0, 1fr); gap: var(--skr-space-2); }
+  .sig__step:not(:last-child)::after { content: none; }
+}
