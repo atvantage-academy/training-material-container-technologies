@@ -1764,28 +1764,42 @@ a.skr-header__badge:focus-visible { outline: 2px solid currentColor; outline-off
   border-bottom: 1px solid var(--skr-color-border);
 }
 
-/* --- Zu schmal fuer alle Reiter: nur der gewaehlte, Rest hinter dem Burger ---
-   AB WANN, ENTSCHEIDET DIE MESSUNG, NICHT EINE PIXELGRENZE. Wie viel Platz die
-   Leiste braucht, haengt an Anzahl UND Laenge der Beschriftungen - eine feste
-   Breakpoint-Zahl waere bei zwei kurzen Reitern zu frueh und bei sechs langen zu
-   spaet. Das Skript vergleicht deshalb die natuerliche Breite mit der
-   verfuegbaren und setzt `--compact`.
+/* --- Zu schmal fuer alle Reiter: Pfeile an der rollenden Leiste ------------
+   ALLE REITER BLEIBEN SICHTBAR. Welche es gibt und wie viele, ist der
+   Ueberblick, den ein Reiterstreifen geben soll. Nur wird eine waagerechte
+   Rollleiste in einem Kasten leicht uebersehen - deshalb Pfeile links und
+   rechts, solange in ihre Richtung etwas verdeckt ist. Ob, sagt das Skript am
+   Attribut `hidden`; gemessen an der Leiste, nicht an der Fensterbreite.
+   Solange sie ueberlaeuft (`--overflow`), halten BEIDE Pfeile ihren Platz und
+   der ohne Richtung ist nur unsichtbar - sonst aenderte das Rollen an ein Ende
+   die Breite der Leiste und schoebe ihren Inhalt mit.
 
-   WARUM NICHT WEITER ROLLEN: Die Leiste rollt (siehe oben) und bleibt damit bei
-   jeder Breite ein Streifen. Nur sieht man bei 320px vom dritten Reiter nichts
-   mehr und ahnt auch nicht, dass es ihn gibt - eine waagerechte Rollleiste in
-   einem Kasten wird uebersehen. Sichtbar bleibt deshalb der GEWAEHLTE; dass es
-   weitere gibt, sagt der Burger.
-
-   DER BURGER STEHT NEBEN DER LEISTE, NICHT DARIN. `role="tablist"` erwartet
-   `role="tab"` als Kinder; ein Knopf dazwischen ist ein Verstoss, den axe meldet
-   (`aria-required-children`). Deshalb der Rahmen `__nav` um beide - und die
-   trennende Linie wandert an ihn, damit sie ueber die ganze Breite laeuft. */
+   PFEILE UND BURGER STEHEN NEBEN DER LEISTE, NICHT DARIN. `role="tablist"`
+   erwartet `role="tab"` als Kinder; ein Knopf dazwischen ist ein Verstoss, den
+   axe meldet (`aria-required-children`). Deshalb der Rahmen `__nav` um alle -
+   und die trennende Linie wandert an ihn, damit sie ueber die ganze Breite
+   laeuft. */
 .skr-tabs__nav {
   display: flex; align-items: stretch;
   border-bottom: 1px solid var(--skr-color-border);
 }
 .skr-tabs__nav > .skr-tabs__bar { flex: 1 1 auto; min-width: 0; border-bottom: 0; }
+
+.skr-tabs__scroll { display: none; }
+.skr-tabs--overflow .skr-tabs__scroll {
+  display: inline-flex; flex: none;
+  align-self: center;
+  margin: 0 var(--skr-space-1, 0.25rem);
+}
+.skr-tabs--overflow .skr-tabs__scroll[hidden] { visibility: hidden; }
+
+/* --- Variante `--menu`: nur der gewaehlte, Rest hinter dem Burger ----------
+   Fuer Leisten, die lieber einen Reiter ganz zeigen als viele angeschnitten.
+   AB WANN, ENTSCHEIDET DIE MESSUNG, NICHT EINE PIXELGRENZE. Wie viel Platz die
+   Leiste braucht, haengt an Anzahl UND Laenge der Beschriftungen - eine feste
+   Breakpoint-Zahl waere bei zwei kurzen Reitern zu frueh und bei sechs langen zu
+   spaet. Das Skript vergleicht deshalb die natuerliche Breite mit der
+   verfuegbaren und setzt `--compact`. */
 
 /* Ausserhalb von `--compact` gibt es ihn nicht - kein Knopf, der nichts tut. */
 .skr-tabs__more { display: none; }

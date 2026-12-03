@@ -535,7 +535,9 @@
     close: [["path", { d: "M6 6l12 12M18 6 6 18" }]],
     check: [["path", { d: "M20 6 9 17l-5-5" }]],
     "caret-up": [["path", { d: "M5 16h14l-7-9z", fill: "currentColor", stroke: "none" }]],
-    "caret-down": [["path", { d: "M5 8h14l-7 9z", fill: "currentColor", stroke: "none" }]]
+    "caret-down": [["path", { d: "M5 8h14l-7 9z", fill: "currentColor", stroke: "none" }]],
+    "chevron-left": [["path", { d: "M15 18l-6-6 6-6" }]],
+    "chevron-right": [["path", { d: "M9 18l6-6-6-6" }]]
   };
   function glyph(name) {
     var ns = "http://www.w3.org/2000/svg";
@@ -805,7 +807,8 @@
   var TEXTS = {
     de: { copy: "Kopieren", copied: "Kopiert!", close: "Schließen",
           step: "Arbeitsschritt",
-          moreTabs: "Weitere Reiter", cancel: "Abbrechen", zoom: "Vergrößern",
+          moreTabs: "Weitere Reiter", tabsBack: "Vorige Reiter zeigen", tabsForward: "Weitere Reiter zeigen",
+          cancel: "Abbrechen", zoom: "Vergrößern",
           carousel: "Karussell", panel: "Folie", of: "von", previous: "Zurück", next: "Weiter",
           autoplay: "Automatisch weiterschalten", show: "Zeige",
           consentTitle: "Datenschutz-Einstellungen",
@@ -815,7 +818,8 @@
           consentKindRequired: "erforderlich", consentKindOptional: "optional" },
     en: { copy: "Copy",     copied: "Copied!",  close: "Close",
           step: "Step",
-          moreTabs: "More tabs", cancel: "Cancel", zoom: "Enlarge",
+          moreTabs: "More tabs", tabsBack: "Show previous tabs", tabsForward: "Show more tabs",
+          cancel: "Cancel", zoom: "Enlarge",
           carousel: "Carousel", panel: "Slide", of: "of", previous: "Previous", next: "Next",
           autoplay: "Advance automatically", show: "Show",
           consentTitle: "Privacy settings",
@@ -2779,6 +2783,7 @@
           buttons[i].setAttribute("aria-selected", open ? "true" : "false");
           buttons[i].tabIndex = open ? 0 : -1;
         });
+        reveal();
       }
       panels.forEach(function (panel) {
         panel.addEventListener("toggle", follow);
@@ -2809,18 +2814,54 @@
         buttons[target].focus();
       });
 
-      /* DER RAHMEN UM LEISTE UND BURGER. Er traegt die trennende Linie, damit
-         sie ueber die ganze Breite laeuft - die Leiste allein hoerte vor dem
-         Knopf auf. Der Burger steht NEBEN der `tablist`, nicht darin: Ein Knopf
-         zwischen den Reitern verletzt `aria-required-children`. */
+      /* DER RAHMEN UM LEISTE UND KNOEPFE. Er traegt die trennende Linie, damit
+         sie ueber die ganze Breite laeuft - die Leiste allein hoerte vor den
+         Knoepfen auf. Pfeile und Burger stehen NEBEN der `tablist`, nicht darin:
+         Ein Knopf zwischen den Reitern verletzt `aria-required-children`. */
       var frame = document.createElement("div");
       frame.className = "skr-tabs__nav";
       frame.appendChild(bar);
 
-      /* Nur waagerecht. Eine seitliche Leiste steht ohnehin untereinander und
-         hat das Platzproblem nicht. */
+      /* ZU SCHMAL: ROLLEN ODER MENUE. Nur waagerecht - eine seitliche Leiste
+         steht ohnehin untereinander und hat das Platzproblem nicht.
+         Standard ist Rollen: Alle Reiter bleiben in einer Zeile sichtbar, denn
+         welche es gibt und wie viele, ist genau der Ueberblick, den ein
+         Reiterstreifen geben soll. Wer lieber nur den gewaehlten sieht und den
+         Rest hinter einem Burger, setzt `skr-tabs--menu`. */
       var more = null;
-      if (!sideways) {
+      var scrolls = null;
+      if (!sideways && !box.classList.contains("skr-tabs--menu")) {
+        /* PFEILE LINKS UND RECHTS, nur solange in ihre Richtung etwas verdeckt
+           ist. Eine waagerechte Rollleiste allein wird uebersehen; der Pfeil
+           sagt, dass es weitergeht, und schiebt auf Klick um fast eine Breite.
+           Auch auf Touch-Geraeten - Wischen geht zusaetzlich, aber dass man
+           wischen kann, sieht man der Leiste nicht an.
+           AUS DER TAB-REIHENFOLGE: Mit der Tastatur waehlen die Pfeiltasten in
+           der Leiste, und der gewaehlte Reiter rollt von selbst in den Blick;
+           zwei Tab-Stopps mehr je Streifen braechten nichts. */
+        var arrow = function (where, variant, name, label) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "skr-tool skr-tabs__scroll " + variant;
+          button.tabIndex = -1;
+          button.hidden = true;
+          button.setAttribute("aria-label", label);
+          button.setAttribute("aria-controls", bar.id || (bar.id = "skr-tabs-bar-" + index));
+          button.appendChild(glyph(name));
+          button.addEventListener("click", function () {
+            var step = Math.max(bar.clientWidth * 0.8, 40) * (where === "back" ? -1 : 1);
+            var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            bar.scrollBy({ left: step, behavior: calm ? "auto" : "smooth" });
+          });
+          return button;
+        };
+        scrolls = {
+          back: arrow("back", "skr-tabs__scroll--back", "chevron-left", T.tabsBack),
+          forward: arrow("forward", "skr-tabs__scroll--forward", "chevron-right", T.tabsForward)
+        };
+        frame.insertBefore(scrolls.back, bar);
+        frame.appendChild(scrolls.forward);
+      } else if (!sideways) {
         more = document.createElement("button");
         more.type = "button";
         more.className = "skr-tool skr-tabs__more";
@@ -2834,7 +2875,7 @@
       box.insertBefore(frame, box.firstChild);
       box.classList.add("skr-tabs--enhanced");
 
-      /* --- Zu schmal? Dann nur der gewaehlte Reiter -----------------------
+      /* --- `--menu` zu schmal? Dann nur der gewaehlte Reiter ---------------
          GEMESSEN, NICHT GERATEN: Wie viel Platz die Leiste braucht, haengt an
          Anzahl UND Laenge der Beschriftungen; eine feste Pixelgrenze waere bei
          zwei kurzen Reitern zu frueh und bei sechs langen zu spaet.
@@ -2891,6 +2932,69 @@
         }
       }
 
+      /* --- Rollende Leiste: Pfeile nachfuehren, Wahl in den Blick -------------
+         Ob ein Pfeil gebraucht wird, sagt die Lage der Leiste, nicht die
+         Fensterbreite: neu gemessen nach jedem Rollen und jeder Groessenaenderung.
+         PLATZ FUER BEIDE PFEILE, SOLANGE DIE LEISTE UEBERLAEUFT (`--overflow`):
+         Der Pfeil ohne Richtung ist nur unsichtbar. Nahme er keinen Platz, aenderte
+         jedes Rollen bis an ein Ende die Breite der Leiste - und mit ihr, was zu
+         sehen ist. Ob sie ueberlaeuft, misst der Inhalt gegen den Rahmen, nicht
+         gegen die Leiste: Die wird erst durch die Pfeile schmaler. */
+      function arrows() {
+        if (!scrolls) return;
+        box.classList.toggle("skr-tabs--overflow", bar.scrollWidth > frame.clientWidth + 1);
+        var max = bar.scrollWidth - bar.clientWidth;
+        scrolls.back.hidden = !(bar.scrollLeft > 1);
+        scrolls.forward.hidden = !(bar.scrollLeft < max - 1);
+      }
+
+      /* DER GEWAEHLTE REITER STEHT IM BLICK - beim Laden und bei jedem Wechsel,
+         ob per Klick, Pfeiltaste, Gruppe oder tiefem Verweis. Gerollt wird nur
+         die Leiste, nicht die Seite: `scrollIntoView` schoebe auch senkrecht.
+         Der Innenabstand der Leiste zaehlt mit - sonst stuende der erste Reiter
+         um ihn eingerueckt, und der Pfeil zurueck zeigte auf nichts. Ist ein
+         Reiter breiter als die Leiste, zaehlt sein Anfang. */
+      function reveal() {
+        if (!scrolls) return;
+        var i = panels.findIndex(function (p) { return p.open; });
+        if (i === -1 || !buttons[i]) return;
+        arrows();   /* erst die Pfeile setzen: sie bestimmen, wie breit die Leiste ist */
+        var style = getComputedStyle(bar);
+        var edge = bar.getBoundingClientRect();
+        var start = edge.left + (parseFloat(style.paddingLeft) || 0);
+        var end = edge.right - (parseFloat(style.paddingRight) || 0);
+        var tab = buttons[i].getBoundingClientRect();
+        /* Erster und letzter Reiter: genau an den Rand. Gerechnet ueber die Kanten
+           landete die Leiste je nach Schrift Bruchteile eines Pixels davor - und
+           der Pfeil in diese Richtung bliebe stehen, obwohl nichts mehr kommt. */
+        if (i === 0) { bar.scrollLeft = 0; }
+        else if (i === buttons.length - 1) { bar.scrollLeft = bar.scrollWidth; }
+        else if (tab.left < start || tab.width > end - start) { bar.scrollLeft -= start - tab.left; }
+        else if (tab.right > end) { bar.scrollLeft += tab.right - end; }
+        arrows();
+      }
+
+      if (scrolls) {
+        bar.addEventListener("scroll", arrows, { passive: true });
+        /* Beobachtet werden der Rahmen und die Reiter, nicht die Leiste. Der
+           Rahmen aendert seine Breite nur von aussen - Fenster, ein Pop-up, das
+           aufgeht -, die Reiter ihre, wenn eine Schrift nachlaedt. Die Leiste
+           dagegen wird auch durch die Pfeile schmaler; sie zu beobachten,
+           liesse jedes Rollen an ein Ende zur Wahl zurueckspringen. */
+        if (window.ResizeObserver) {
+          var pending = false;
+          var watch = new ResizeObserver(function () {
+            if (pending) return;
+            pending = true;
+            requestAnimationFrame(function () { pending = false; reveal(); });
+          });
+          watch.observe(frame);
+          buttons.forEach(function (button) { watch.observe(button); });
+        } else {
+          window.addEventListener("resize", reveal);
+        }
+      }
+
       /* Keines offen? Dann das erste - sonst stuende die Leiste ueber einer
          leeren Flaeche. Im Akkordeon waere das in Ordnung, als Reiterstreifen
          sieht es kaputt aus. */
@@ -2899,6 +3003,7 @@
       /* Erst jetzt messen: Vorher steht nicht fest, welcher Reiter gewaehlt ist,
          und im kompakten Zustand bestimmt genau der die Breite der Leiste. */
       measure();
+      reveal();
 
       /* ANMELDEN, ERST JETZT: Was hier offen steht, ist der Ausgangszustand des
          Dokuments - und der entscheidet, ob ueberhaupt etwas in die Adresse muss.

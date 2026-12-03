@@ -18,6 +18,7 @@ const NAMES = {
   dockerfile: ["docker"],
   go: ["golang"],
   groovy: [],
+  hcl: ["terraform", "tf", "tfvars"],
   http: ["https"],
   ini: ["toml"],
   java: ["jsp"],
