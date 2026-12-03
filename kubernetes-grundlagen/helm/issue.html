@@ -42,7 +42,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=7d659df7" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=7fa5cf46" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -97,7 +97,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=7d659df7"
+     data-index="../../skriptorium/search/de.json?v=7fa5cf46"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -320,6 +320,11 @@ wird hier aber mit den Standardwerten.</p>
 <p>Prüf die Logs – das Init-SQL sollte ausgeführt worden sein:</p>
 <pre><code class="language-bash">kubectl logs deployment/postgres
 </code></pre>
+<h2 id="musterlösung">Musterlösung</h2>
+<p>Sieh erst nach, wenn Du es selbst versucht hast: Der Pull Request
+<a href="https://github.com/atvantage-academy/code-template-kubernetes-basics/pull/15">Nr. 15</a> im Repository <code>code-template-kubernetes-basics</code> zeigt genau
+das, was diese Übung hinzufügt. Ist github.com gesperrt, findest Du dieselbe Lösung
+<a href="https://atvantage-academy.github.io/code-template-kubernetes-basics/pr/15/">als Seite</a>.</p>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen">Reflexionsfragen</h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
@@ -337,7 +342,7 @@ wird hier aber mit den Standardwerten.</p>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12">
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-bisherigen-ressourcen-aufräumen" class="skr-toc--h3">Die bisherigen Ressourcen aufräumen</a><a href="#das-erste-chart-erzeugen" class="skr-toc--h3">Das erste Chart erzeugen</a><a href="#die-chartyaml-anpassen" class="skr-toc--h3">Die Chart.yaml anpassen</a><a href="#die-manifeste-der-datenbank-als-templates-übernehmen" class="skr-toc--h3">Die Manifeste der Datenbank als Templates übernehmen</a><a href="#das-chart-prüfen" class="skr-toc--h3">Das Chart prüfen</a><a href="#werte-in-die-valuesyaml-auslagern" class="skr-toc--h3">Werte in die values.yaml auslagern</a><a href="#eine-zweite-umgebung-rendern" class="skr-toc--h3">Eine zweite Umgebung rendern</a><a href="#die-datenbank-mit-helm-installieren" class="skr-toc--h3">Die Datenbank mit Helm installieren</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-bisherigen-ressourcen-aufräumen" class="skr-toc--h3">Die bisherigen Ressourcen aufräumen</a><a href="#das-erste-chart-erzeugen" class="skr-toc--h3">Das erste Chart erzeugen</a><a href="#die-chartyaml-anpassen" class="skr-toc--h3">Die Chart.yaml anpassen</a><a href="#die-manifeste-der-datenbank-als-templates-übernehmen" class="skr-toc--h3">Die Manifeste der Datenbank als Templates übernehmen</a><a href="#das-chart-prüfen" class="skr-toc--h3">Das Chart prüfen</a><a href="#werte-in-die-valuesyaml-auslagern" class="skr-toc--h3">Werte in die values.yaml auslagern</a><a href="#eine-zweite-umgebung-rendern" class="skr-toc--h3">Eine zweite Umgebung rendern</a><a href="#die-datenbank-mit-helm-installieren" class="skr-toc--h3">Die Datenbank mit Helm installieren</a><a href="#musterlösung">Musterlösung</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
@@ -356,8 +361,6 @@ wird hier aber mit den Standardwerten.</p>
       <a href="../../shared/visualisierungen/helm-spickzettel.html"><span>Spickzettel: Helm</span></a>
       <a href="https://helm.sh/docs/chart_template_guide/" target="_blank" rel="noopener"><span>Helm: Chart Template Guide</span></a>
       <a href="https://helm.sh/docs/topics/charts/" target="_blank" rel="noopener"><span>Helm: Charts</span></a>
-      <a href="https://github.com/atvantage-academy/code-template-kubernetes-basics/pull/15" target="_blank" rel="noopener"><span>Musterlösung (PR)</span></a>
-      <a href="https://atvantage-academy.github.io/code-template-kubernetes-basics/pr/15/" target="_blank" rel="noopener"><span>Musterlösung (Pages)</span></a>
     </div>
   </div>
 </aside>
