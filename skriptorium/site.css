@@ -46,7 +46,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 
 
 /* --- Suche in der Kopfzeile ------------------------------------------------
-   Markup: tools.html (`search`), Verhalten: search.js.
+   Markup: tools.html (`search`), Verhalten: search.js, search-filters.js, search-results.js.
    Das Icon ist ein gewöhnliches Seitenwerkzeug (`skr-tool`); hier steht
    nur, was die Suche darüber hinaus braucht.
 
@@ -144,7 +144,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   cursor: pointer;
 }
 /* Eine lange Bezeichnung endet mit „…“; der Winkel daneben bleibt sichtbar. Der volle
-   Text steht im Namen der Schaltfläche und im `title` (search.js). */
+   Text steht im Namen der Schaltfläche und im `title` (search-filters.js). */
 .skr-search__kind-value {
   flex: 0 1 auto;
   min-width: 0;
@@ -395,11 +395,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 
 /* --- QR-Code im Popup ------------------------------------------------------
    Ein Klick auf den QR-Knopf der Werkzeugleiste öffnet ein modales `<dialog>`
-   (client.js): oben die Beschriftung des Knopfs und Schließen, darunter der
+   (tools.js): oben die Beschriftung des Knopfs und Schließen, darunter der
    Code groß genug zum Scannen, darunter die Adresse, die er trägt. Mittig auf jeder
    Breite; schmal nimmt es fast die ganze Breite. Der Code bleibt dunkel auf hell,
    auch im dunklen Farbschema – invertiert lesen ihn viele Scanner nicht. */
-/* --- Auswahldialog (`skr.dialog` in client.js) -----------------------------
+/* --- Auswahldialog (`skr.dialog` in dialog.js) -----------------------------
    Eine Frage vor einem folgenreichen Schritt, gestaltet wie das QR-Popup darunter.
    Inneres des Themes, keine Autorenkomponente. */
 .skr-dialog {
@@ -422,7 +422,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .skr-dialog__text { margin: 0 0 1.25rem; }
 .skr-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem; }
 
-/* --- Einwilligung (`skr.consent` in client.js, #483) -----------------------
+/* --- Einwilligung (`skr.consent` in consent.js, #483) -----------------------
    Eine Leiste über die ganze Breite am unteren Rand des Fensters, nicht modal:
    Titel, Text mit Verweis auf die Datenschutzerklärung, wahlweise die Zwecke zum
    Ankreuzen, die Knöpfe – der Inhalt mittig in Lesebreite, ab mittlerer Breite die
@@ -472,6 +472,13 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .skr-consent__title { margin: 0 0 .5rem; font-size: 1.05rem; line-height: 1.35; color: var(--skr-color-headline); }
 .skr-consent__title:focus { outline: none; }
 .skr-consent__text { margin: 0 0 1rem; }
+/* Der Verweis auf die Datenschutzerklärung steht im Satz: unterstrichen wie im Fließtext,
+   denn seine Farbe allein hebt ihn nicht mit 3:1 vom Text ab. */
+.skr-consent__text > a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: from-font;
+}
 .skr-consent__purposes { margin: 0 0 1rem; padding: 0; list-style: none; display: grid; gap: .5rem; }
 .skr-consent__purposes > li {
   padding: .6rem .8rem;
@@ -549,7 +556,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 }
 @media print { .skr-qr-dialog { display: none; } }
 
-/* --- Bilder vergrößern (`skr-zoom`, client.js) ------------------------------
+/* --- Bilder vergrößern (`skr-zoom`, display.js) ------------------------------
    Ein verkleinert dargestelltes Bild ist ein Knopf (`img.skr-zoom`); ein verlinktes
    bekommt eine Lupe in der Ecke (`skr-zoom-lens` im Rahmen `skr-zoom-frame`). Das
    Popup zeigt das Bild in voller Größe und scrollt, wo es größer ist als das Fenster. */

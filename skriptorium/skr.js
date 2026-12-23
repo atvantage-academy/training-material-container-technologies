@@ -2,11 +2,11 @@
    Skriptorium – der Namensraum `skr` (gleichbedeutend `skriptorium`)
    -----------------------------------------------------------------------------
    Das erste Skript jeder Seite, ohne `defer`: Es legt den Namensraum an, an den
-   sich der Kern (client.js) und die Extensions hängen – gleich, in welcher
+   sich der Kern (core.js bis client.js) und die Extensions hängen – gleich, in welcher
    Reihenfolge sie laden. Ein Skript in einer Seite darf ihn sofort nutzen.
 
      skr.storage                          Speicher im Browser je Unterlage (hier, siehe unten)
-     skr.state, skr.dialog                Helfer für Seiten und Extensions (client.js)
+     skr.state, skr.dialog                Helfer für Seiten und Extensions (state.js, dialog.js)
      skr.buildInfo, skr.colorScheme() …   Client-API: Bauauskunft und Steuerung (client.js)
      skr.ext.«name»                       die Teile einer Extension
      skr.ext.register(name, function (ctx) { return { … }; })
@@ -20,10 +20,11 @@
    – eine Karte in der Seitenleiste der Seite (siehe unten) –, `text(key, values)`
    – ein Text des Pakets in der Sprache der Seite – und `page.fields` – die Felder, die
    die Extension für das Layout der Seite erklärt und für den Browser freigibt, mit ihren
-   Werten; `page.field(name)` – der Wert eines davon.
+   Werten; `page.field(name)` – der Wert eines davon –, `onContentReplaced(fn)` – richtet
+   ausgetauschten Inhalt der Vorschau ein und sagt das zu (siehe unten).
 
    REIHENFOLGE: Skripte mit `defer` laufen nach dem Lesen des Dokuments, in der Reihenfolge
-   ihrer Einbindung – der Kern (client.js), dann Layout, Bausteine und Extensions –, und
+   ihrer Einbindung – der Kern (core.js bis client.js), dann Layout, Bausteine und Extensions –, und
    erst danach kommt `DOMContentLoaded`. Was Kern und Extensions dann tun, ordnet
    `skr.ready(fn)`: Beim `DOMContentLoaded` läuft zuerst der Kern (Rahmen, Verzeichnis,
    Bausteine, Zustand), dann jede mit `skr.ready` angemeldete Funktion in der Reihenfolge der
@@ -64,6 +65,12 @@
        Bedingung dort fehlt;
      - die Lademarke einer Präsentation (`data-skr-present-loading`, angefordert mit
        `data-skr-present-mark` am <html>), samt Frist, falls presentation.js ausbleibt.
+
+   TEILE: Eine Datei, damit vor dem ersten Malen nur ein Skript lädt, darin drei Hüllen, die
+   nacheinander laufen – Speicher und Stand vor dem ersten Malen; Anmeldung der Extensions mit
+   ihrem `ctx`; Wurzel, Abkündigung, Daten der Bausteine, Start, Layouts und der Namensraum
+   selbst. Was eine Hülle der nächsten gibt, liegt kurz an `window` (`__skrStorage`,
+   `__skrConditions`, `__skrExtensions`, nicht aufzählbar) und wird dort wieder entfernt.
    ========================================================================== */
 (function () {
   "use strict";
@@ -319,6 +326,31 @@
     });
   }
 
+  /* AUSGETAUSCHTER INHALT (`skr-content-replaced`): Die Vorschau ersetzt ein Element durch seine
+     neue Fassung aus dem Bau und sendet das Ereignis an ihm. Ein Hörer am Dokument richtet es
+     ein – zuerst der Kern (client.js, über `_contentReplaced`), dann jede Funktion aus
+     `ctx.onContentReplaced` in der Reihenfolge der Anmeldung. Ein Fehler in einer Funktion hält
+     die übrigen nicht auf. Wer `ctx.onContentReplaced` aufruft, sagt zu, dass die Extension
+     ausgetauschten Inhalt selbst einrichtet (`promised`, abgefragt über `_replaceable`). */
+  var coreReplaced = [], extensionReplaced = [], promised = {};
+  /* Eine Funktion laufen lassen; ein Fehler geht an die Konsole und hält die übrigen nicht auf. */
+  function run(fn) { try { fn(); } catch (e) { if (window.console && console.error) console.error(e); } }
+  document.addEventListener("skr-content-replaced", function (e) {
+    var el = e.target;
+    if (!el || el.nodeType !== 1) return;
+    delete blocks["skr-page-info"];
+    coreReplaced.concat(extensionReplaced).forEach(function (fn) { run(function () { fn(el); }); });
+  });
+  /* Darf die Vorschau Elemente austauschen, statt neu zu laden? Nicht auf der Bühne und in der
+     Präsentation – sie bauen die Seite als Ganzes um –, und nicht, wenn eine der genannten
+     Extensions (Namen aus extension.yml) nicht zugesagt hat. */
+  var WHOLE = ["skriptorium.stage", "skriptorium.presentation"];
+  function replaceable(names) {
+    var chain = ((document.body && document.body.getAttribute("data-skr-layouts")) || "").split(/\s+/);
+    if (WHOLE.some(function (n) { return chain.indexOf(n) >= 0; })) return false;
+    return [].concat(names || []).every(function (n) { return promised[n] === true; });
+  }
+
   var ext = {};
   /* Eine Extension meldet ihre Teile an. Mehrere Anmeldungen unter einem Namen werden
      zusammengeführt; derselbe Eintrag zweimal ist ein Fehler.
@@ -342,6 +374,14 @@
         sidebarCard: function (id, o) { return card(extensionName + "." + id, o || {}); },
         text: function (key, values) { return text(extensionName, key, values); },
         conditions: conditions(extensionName),
+        /* Ausgetauschten Inhalt einrichten: `fn(element)` läuft für jedes Element, das die
+           Vorschau austauscht, nachdem der Kern es eingerichtet hat. Immer erlaubt, auch bei
+           `client_api: off`; der Aufruf ist zugleich die Zusage der Extension. */
+        onContentReplaced: function (fn) {
+          if (typeof fn !== "function") throw new TypeError("ctx.onContentReplaced(function (element) { … }) expected");
+          promised[extensionName] = true;
+          extensionReplaced.push(fn);
+        },
         /* Die Einstellungen der ganzen Extension (`with` am Eintrag, Vorgaben aus ihrem Schema,
            skriptorium#490), eingefroren; ohne Einstellungen ein leeres Objekt. */
         get with() { return freeze(JSON.parse(JSON.stringify(block("skr-extension-with")[extensionName] || {}))); },
@@ -365,6 +405,22 @@
       return target;
     }
   });
+
+  /* Übergabe an den Namensraum (unten) – nicht aufzählbar, danach entfernt. */
+  Object.defineProperty(window, "__skrExtensions", {
+    configurable: true,
+    value: {
+      ext: ext, mode: mode, guard: guard, run: run, replaceable: replaceable,
+      contentReplaced: function (fn) { coreReplaced.push(fn); }
+    }
+  });
+})();
+(function () {
+  "use strict";
+  var given = window.__skrExtensions;
+  delete window.__skrExtensions;
+  if (window.skriptorium || !given) return;
+  var ext = given.ext, mode = given.mode, guard = given.guard, run = given.run;
 
   /* DIE WURZEL DER SITE, absolut: Die Site kennt ihre Adresse nicht, der Browser schon.
      `<meta name="skr-root">` zeigt relativ zur Seite auf die Wurzel (`../../`); aufgelöst
@@ -451,7 +507,6 @@
 
   /* BEREIT: erst der Kern, dann die übrigen Anmeldungen, zuletzt `skr-ready`. */
   var done = false, core = [], others = [];
-  function run(fn) { try { fn(); } catch (e) { if (window.console && console.error) console.error(e); } }
   function ready(fn, isCore) {
     if (typeof fn !== "function") throw new TypeError("skr.ready(function () { … }) erwartet");
     if (done) { run(fn); return; }
@@ -510,6 +565,10 @@
   Object.defineProperty(skr, "_root", { value: root });
   Object.defineProperty(skr, "_deprecated", { value: deprecatedNames });
   Object.defineProperty(skr, "_ready", { value: function (fn) { ready(fn, true); } });
+  /* Ausgetauschter Inhalt: die Einrichtung des Kerns anmelden (client.js) und fragen, ob die
+     Vorschau austauschen darf (Vorschau, replace.js). */
+  Object.defineProperty(skr, "_contentReplaced", { value: given.contentReplaced });
+  Object.defineProperty(skr, "_replaceable", { value: given.replaceable });
   /* Die angemeldeten Methoden je Layout – und ab jetzt keine weiteren (client.js). */
   Object.defineProperty(skr, "_layouts", { value: function () { layoutsSealed = true; return layoutDefs; } });
 

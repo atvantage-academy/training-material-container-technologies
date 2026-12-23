@@ -28,6 +28,7 @@ const NAMES = {
   markdown: ["md", "mkdown", "mkd"],
   php: [],
   plaintext: ["text", "txt"],
+  powershell: ["pwsh", "ps", "ps1"],
   properties: [],
   python: ["py", "gyp", "ipython"],
   rust: ["rs"],
@@ -41,6 +42,9 @@ const NAMES = {
   yaml: ["yml"],
 };
 const HELPERS = { dockerfile: ["bash"], markdown: ["xml"] };
+
+/** Die Sprachen mit eigener Grammatik, je mit ihrem Namen – zur Auswahl im Editor der Vorschau. */
+export const LANGUAGES = Object.freeze(Object.keys(NAMES));
 
 /** Sprache am Zaun (klein geschrieben) → die Grammatiken, die sie braucht. */
 export const GRAMMARS = Object.freeze(Object.fromEntries(Object.entries(NAMES).flatMap(([grammar, aliases]) =>

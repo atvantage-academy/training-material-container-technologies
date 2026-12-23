@@ -149,7 +149,7 @@
 }
 .skr-didaktikon-wheel__note { margin: var(--skr-space-2) 0 0; color: var(--skr-color-ink-muted); }
 /* Der Hinweis nach dem Zug blendet weich ein – die Zeile behält ihre Höhe. Danach blendet die
-   ganze Karte zügig aus (`--leaving`, wheel.js nimmt sie dann weg). */
+   ganze Karte zügig aus (`--leaving`, wheel-view.js nimmt sie dann weg). */
 .skr-didaktikon-wheel__note:empty::before { content: "\00a0"; }
 .skr-didaktikon-wheel__note--flash { animation: skr-didaktikon-wheel-note-in 0.45s ease-out; }
 @keyframes skr-didaktikon-wheel-note-in {

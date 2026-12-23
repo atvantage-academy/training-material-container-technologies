@@ -30,7 +30,7 @@
      Folie, ein Schritt) kann Verlaufseinträge anlegen, und zurück wäre dann nur der
      vorige Schritt. Die Seite davor ist die, von der aus die Bühne geöffnet wurde
      (`document.referrer`, derselbe Ursprung) – mit Fragment, Sprache, Fassungen und
-     Kennungen, wie sie client.js beim Verlassen ablegt (`skr-last-page`). Sie bleibt je
+     Kennungen, wie sie state-language.js beim Verlassen ablegt (`skr-last-page`). Sie bleibt je
      Seite der Bühne im `sessionStorage` (Schlüssel `skr-present-return`, gemeinsam für alle
      Bühnen), damit Neuladen und Wechsel auf der Bühne sie
      nicht verlieren. Kommt der Leser von einer anderen Seite der Bühne (etwa über den

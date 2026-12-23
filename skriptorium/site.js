@@ -1,8 +1,8 @@
 /* =============================================================================
    Web / GitHub Pages – Seitenverhalten
    -----------------------------------------------------------------------------
-   Optionales Verhalten für Webseiten-Layouts, das ÜBER das markenweite
-   skriptorium/client.js hinausgeht: Jahreszahl im Fußbereich, Merken der
+   Optionales Verhalten für Webseiten-Layouts, das ÜBER das Seitenskript
+   (core.js bis client.js) hinausgeht: Jahreszahl im Fußbereich, Merken der
    gewählten Sprache. Abhängigkeitsfrei; geladen vom Rahmen (head.html).
    ============================================================================= */
 (function () {
