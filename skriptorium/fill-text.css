@@ -1,0 +1,1 @@
+@layer skr.tokens,skr.base,skr.components,skr.theme,skr.extensions;@layer skr.components{.skr-fill-text__field{display:block;resize:vertical;border-color:var(--skr-color-border);line-height:var(--skr-lh-body)}.skr-fill-text__paper{display:none}@media print{.skr-fill-text__field{display:none}.skr-fill-text__paper{display:block;white-space:pre-wrap;line-height:var(--skr-lh-body)}}}
